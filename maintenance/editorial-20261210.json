@@ -77,12 +77,12 @@
       "mobile": false
     },
     "141": {
-      "description": "Bork! has a dedicated cat-services page alongside its dog menu. The cat Bath & Tidy lists washing, brushing, nail care and sanitary tidying; lion trims and a separate nails package are also advertised. The Surrey studio links to a Fresha booking page. Its Bath & Tidy text and price table show different amounts, so obtain the current cat price directly before booking.",
-      "summary": "Cat Bath & Tidy, lion trims and nail care at Bork!’s Surrey studio. Confirm the current price: the provider’s cat page contains conflicting amounts.",
-      "booking": "Use the provider-linked booking page or call 604-802-7867; confirm the cat service and price.",
+      "description": "Bork Pet Spa’s West Newton cat menu distinguishes a Bath & Tidy from a full groom and smaller nail-care visits. Its current provider-linked Fresha menu lists the cat Bath & Tidy at CA$118.75 for 75 minutes; the older website’s $90/$105 figures should not be used. Share matting or handling concerns before choosing a service. The salon is at 6758 126 Street with parking; advertised mobile grooming is not yet bookable.",
+      "summary": "West Newton cat baths, coat work and nail care. Use the current Cat Spa menu on Fresha for pricing; mobile appointments are not yet available.",
+      "booking": "Choose Cat Spa on Fresha, or call/text 236-304-8130 for help selecting the service.",
       "sources": [
-        "https://borkgrooming.com/service/cat",
-        "https://borkgrooming.com/contact-us"
+        "https://borkpetspa.ca/cat-grooming-surrey/",
+        "https://www.fresha.com/a/bork-pet-spa-surrey-6758-126-street-g1v4ndnq"
       ],
       "services": [
         "cat bath",
@@ -96,26 +96,31 @@
         "coat",
         "nails"
       ],
-      "planning_note": "The cat Bath & Tidy page quotes $90 in its introduction and $105 in its price table. Neither figure is presented here as a confirmed quote; ask which applies to your appointment.",
+      "planning_note": "Fresha’s published cat menu was checked December 10, 2026. The listed Bath & Tidy is CA$118.75 for 75 minutes; review selected options, taxes and the final total before confirming. Mobile service is advertised as coming soon, not available now.",
       "reviewed": "2026-12-10",
-      "booking_url": "https://www.fresha.com/book-now/bork-grooming-gnrl4w66/services?lid=2707204&share=true&pId=2619781",
-      "booking_label": "Check booking options",
-      "mobile": false
+      "booking_url": "https://www.fresha.com/a/bork-pet-spa-surrey-6758-126-street-g1v4ndnq/booking?menu=true&share=true&pId=2619781",
+      "booking_label": "View current Cat Spa prices",
+      "mobile": false,
+      "name": "Bork Pet Spa",
+      "website": "https://borkpetspa.ca/",
+      "phone": "+12363048130",
+      "hours": "Every day, 6am–10pm Pacific; grooming appointments subject to availability.",
+      "weekends": true
     },
     "142": {
-      "description": "Tender Pawz operates a home-based grooming facility in Surrey’s Newton area. The website gives access directions via the 72B Avenue cul-de-sac and asks visitors to secure both gates. Although this business appears in the imported cat directory, the reviewed home and grooming pages do not establish a current feline service menu. Contact the operators to confirm cat acceptance before making plans.",
-      "summary": "Newton grooming facility with access from the 72B Avenue cul-de-sac. Current cat services were not established in the reviewed pages; contact the operators first.",
-      "booking": "Contact the operators to confirm cat acceptance and appointment arrangements.",
+      "description": "Tender Pawz does not provide cat grooming. Its published notices explicitly exclude feline appointments, so this Newton dog-grooming business should not be selected for a cat visit. For a Surrey cat appointment, compare the published feline menus at Cedar Hills, Bork Pet Spa or Woofs & Whiskers instead.",
+      "summary": "Not a cat-grooming provider. Tender Pawz’s official notices explicitly exclude cat grooming; use the Surrey cat-service alternatives.",
+      "booking": "Cat grooming is not offered. Choose a provider with a published cat menu.",
       "sources": [
-        "https://nazrac5.wixsite.com/tenderpawz",
-        "https://nazrac5.wixsite.com/tenderpawz/grooming"
+        "https://nazrac5.wixsite.com/tenderpawz/copy-of-partner-links"
       ],
       "services": [],
       "groups": [],
-      "planning_note": "The access directions describe a fixed grooming facility, not a house-call service. Cat acceptance and specific feline treatments still need direct confirmation.",
+      "planning_note": "The operator’s “Important Changes & Notices” page states that cat grooming is not provided. The links below lead to Surrey providers with published feline services.",
       "reviewed": "2026-12-10",
       "cat_confirmed": false,
-      "mobile": false
+      "mobile": false,
+      "cat_not_offered": true
     },
     "48": {
       "description": "Bath & Tidy in Calgary distinguishes cat nail trims from cat haircuts in its service menu. It advertises walk-in cat nail care and a lion cut with nails, while cautioning that a haircut may not be completed if handling becomes unsafe. Owners are asked to disclose difficult grooming reactions before work starts. The website offers online requests and a text contact for arranging visits.",
@@ -191,9 +196,9 @@
       "phone": "+14032268480"
     },
     "104": {
-      "description": "KittyCat Mobile Pet Grooming currently states that its cat-client capacity is full and that it is not accepting new clients. Its mobile menu includes baths, deshedding, coat trims, lion cuts, nail care and sanitary tidying. Returning clients have a routine-groom option linked to their previous visit. The provider’s booking portal should not be interpreted as open intake for a new cat.",
-      "summary": "Not accepting new cat clients, according to the provider. Existing clients can review mobile grooming packages and the provider-linked booking portal.",
-      "booking": "Existing clients: use the provider’s portal. New cat-client intake is currently closed.",
+      "description": "KittyCat Mobile Pet Grooming is at capacity for cat clients, but its current announcement provides a waitlist through the client intake form. Joining that list does not reserve a grooming appointment. Existing clients can use the booking portal for mobile bath, deshedding, coat-cut and nail-care packages. The routine package is limited to cats groomed by KittyCat within the previous 12 weeks.",
+      "summary": "New cat clients can join KittyCat’s waitlist; immediate intake is closed. Existing clients have a separate mobile-grooming booking portal.",
+      "booking": "New clients: join the waitlist through the intake form. Existing clients: use the booking portal.",
       "sources": [
         "https://kittycatgrooming.ca/"
       ],
@@ -211,13 +216,17 @@
         "nails",
         "coat"
       ],
-      "planning_note": "The routine package is for cats groomed by KittyCat within the previous 12 weeks. Confirm eligibility and service-area coverage directly before selecting a package.",
+      "planning_note": "The August 2026 capacity notice remains on the provider site. An intake-form submission is a waitlist request, not an appointment confirmation; ask about service-area coverage and expected availability.",
       "reviewed": "2026-12-10",
       "mobile": true,
       "accepting_new": false,
       "booking_url": "https://kittycatgrooming.groomore.com?direct=1",
       "booking_label": "Existing-client booking",
-      "location_note": "Mobile service; confirm coverage with the provider. The imported address is not presented as a drop-in salon."
+      "location_note": "Mobile service; confirm coverage with the provider. The imported address is not presented as a drop-in salon.",
+      "waitlist_url": "https://kittycatgrooming.groomore.com/form/?id=cqqn3vb3mejednho1vfg",
+      "phone": "+16479058445",
+      "sms": "+16479058445",
+      "sms_label": "Text about the waitlist"
     },
     "113": {
       "description": "PawBasic’s Cooksville cat menu separates lion cuts from bath-and-groom appointments and offers a standalone nail-trim and ear-cleaning service. This is useful when a cat needs routine claw care rather than a full coat treatment. The provider links directly to its MoeGo booking portal; owners can also call to discuss which option fits their cat’s coat and handling needs.",
@@ -474,22 +483,24 @@
       "booking_label": "Choose a cat appointment"
     },
     "312": {
-      "description": "Le Spa Poilu on rue Masson reserves Monday appointments for cats. Its first-visit instructions distinguish an introductory bath appointment from a regular bath selection and tell new clients not to choose the standard bath. Because those instructions can be confusing, contact the salon before choosing a first-visit service. The Monday cat-only schedule does not mean the establishment excludes dogs on other days.",
-      "summary": "Monday appointments are reserved for cats at Le Spa Poilu. First-time bath bookings have special instructions; confirm the correct introductory service.",
-      "booking": "Review the provider’s cat-appointment instructions and confirm first-visit selection with the salon.",
+      "description": "Le Spa Poilu reserves Monday appointment slots for cats at its rue Masson salon. For a cat’s first visit involving a bath, the provider instructs owners to select “Initiation pour le bain” instead of the regular bath appointment. This introductory choice lets the team meet the cat before proceeding with its bathing routine. The cat-booking calendar is linked below; dog appointments use the salon’s telephone service.",
+      "summary": "Monday cat appointments on rue Masson. For a first visit with a bath, choose “Initiation pour le bain” rather than the regular bath service.",
+      "booking": "Open the cat calendar. For a first visit with a bath, choose “Initiation pour le bain”.",
       "sources": [
         "https://spapoilu.ca/"
       ],
       "services": [
-        "cat appointments",
-        "bath introduction"
+        "first-visit bath introduction",
+        "cat appointments"
       ],
-      "groups": [],
-      "planning_note": "The site refers to “Initiation pour le bain” but also asks first-time clients not to select a regular bath. Ask the salon which introductory option applies before booking.",
+      "groups": [
+        "bath"
+      ],
+      "planning_note": "The first-bath introduction is a specific booking choice, not a requirement to reserve a standard bath first. If that option is missing or you are unsure which non-bath service to choose, call 514-804-5065 before reserving.",
       "reviewed": "2026-12-10",
       "mobile": false,
-      "booking_url": "https://spapoilu.ca/",
-      "booking_label": "Read cat-appointment instructions",
+      "booking_url": "https://calendly.com/spapoilu?locale=fr",
+      "booking_label": "Open the cat-booking calendar",
       "weekends": null,
       "hours": "Monday 9am–9pm; Tuesday 9am–6pm; Wednesday–Friday 9am–5pm. Only weekday hours are published."
     }

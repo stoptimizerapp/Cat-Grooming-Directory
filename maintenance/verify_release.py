@@ -58,16 +58,18 @@ def main():
     for name in ['robots.txt','CNAME','ads.txt','.nojekyll','BingSiteAuth.xml','google05251ff21e56c321.html']:
         if (a.site/name).read_bytes()!=(a.baseline/name).read_bytes():errors.append('Protected file changed: '+name)
     data=json.loads((a.site/'data/listings.json').read_text());before=json.loads((a.baseline/'data/listings.json').read_text())
-    if {x['url'] for x in data}!={x['url'] for x in before}:errors.append('Search listing URLs changed')
+    ed=json.loads((Path(__file__).parent/'editorial-20261210.json').read_text())['records']
+    excluded={id for id,v in ed.items() if v.get('cat_not_offered')}
+    expected={x['url'] for x in before if x['url'].rstrip('/').rsplit('-',1)[1] not in excluded}
+    if {x['url'] for x in data}!=expected:errors.append('Unexpected search listing URL change')
     corrected=[x for x in data if x.get('district')]
     if len(corrected)!=35 or any(x['city']!='Toronto' for x in corrected):errors.append('Toronto classification incomplete')
     if any(x['city']=='CA' for x in data):errors.append('Invalid CA city remains')
     for x in corrected:
         p=pages[x['url'].lstrip('/')+'index.html'];business=next(s for s in p.ld if s.get('@type')=='LocalBusiness')
         if business['address']['addressLocality']!='Toronto':errors.append('Incorrect geographic schema: '+x['url'])
-    ed=json.loads((Path(__file__).parent/'editorial-20261210.json').read_text())['records']
     for id,v in ed.items():
-        matches=[x for x in data if x['url'].endswith('-'+id+'/')]
+        matches=[{'url':'/'+name.removesuffix('index.html')} for name in pages if name.startswith('listings/') and name.endswith('-'+id+'/index.html')]
         if len(matches)!=1:errors.append('Missing reviewed id '+id);continue
         text=(a.site/(matches[0]['url'].lstrip('/')+'index.html')).read_text()
         if 'cat groomers near me' in v['description'].lower():errors.append('Keyword filler in reviewed description '+id)
@@ -80,7 +82,7 @@ def main():
     for slug in ['surrey-bc','calgary-ab','mississauga-on','edmonton-ab','montreal-qc']:
         s=(a.site/'cities'/slug/'index.html').read_text()
         if 'Browse reviewed services' not in s:errors.append('Service navigation absent '+slug)
-    report={'html_files':len(new),'listing_urls':len(data),'sitemap_urls':len(newurls),'changed_html':len(changes),'canonical_changes':canonical_changes,'robots_meta_changes':indexing_changes,'removed_or_added_html_routes':sorted(set(old)^set(new)),'reviewed_descriptions':len(ed),'geographic_corrections':len(corrected),'errors':errors,'changed_pages':changes}
+    report={'html_files':len(new),'listing_urls':sum(name.startswith('listings/') for name in new),'search_records':len(data),'excluded_non_cat_ids':sorted(excluded),'sitemap_urls':len(newurls),'changed_html':len(changes),'canonical_changes':canonical_changes,'robots_meta_changes':indexing_changes,'removed_or_added_html_routes':sorted(set(old)^set(new)),'reviewed_descriptions':len(ed),'geographic_corrections':len(corrected),'errors':errors,'changed_pages':changes}
     a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='changed_pages'},indent=2))
     raise SystemExit(bool(errors))

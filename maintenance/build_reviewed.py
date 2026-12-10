@@ -53,7 +53,8 @@ def read_rows():
         r['ccg_mobile_evidence']='In-home/mobile service stated by the provider.' if v.get('mobile') else 'Reviewed sources describe a fixed facility; off-site service has not been verified.'
         r['ccg_cat_grooming_evidence']='Cat services described in the linked provider pages; reviewed December 10, 2026.' if v.get('cat_confirmed',True) else 'Current cat acceptance not established in the reviewed provider pages. Confirm before booking.'
         r['ccg_source_urls']='; '.join(v['sources']);r['ccg_crawl_status']='Manually reviewed December 10, 2026'
-        for field in ['website','address','street','phone']:
+        if v.get('cat_not_offered'):r['ccg_cat_grooming_evidence']='The operator explicitly states that cat grooming is not provided.'
+        for field in ['name','website','address','street','phone']:
             if field in v:r[field]=v[field]
         if 'hours' in v:r['ccg_hours_summary']=v['hours']
         elif r.get('ccg_hours_summary'):r['ccg_hours_summary']='Imported hours, not reverified: '+r['ccg_hours_summary']+'. Confirm directly.'
@@ -66,6 +67,8 @@ def booking_text(r): return review(r)['booking'] if review(r) else original_book
 def listing_card(r,compact=False):
     s=original_card(r,compact)
     v=review(r)
+    if v and v.get('cat_not_offered'):
+        return '<article class="listing-card status-card"><div class="listing-body"><h3><a href="/listings/'+r['_slug']+'/">'+b.esc(r['name'])+'</a></h3><p><strong>Cat grooming not offered.</strong> The operator’s published notices exclude cat appointments.</p><a href="'+b.esc(v['sources'][0])+'">Read the provider’s notice</a></div></article>'
     if v:
         old=b.esc(b.truncate(b.site_copy(r.get('ccg_directory_description')),210 if compact else 280))
         s=s.replace('<p>'+old+'</p>','<p>'+b.esc(v['summary'])+'</p>')
@@ -83,7 +86,8 @@ def listing_schema(r):
     return s
 
 def make_listing_pages(rows,cities):
-    original_listings(rows,cities)
+    alternatives={k:[r for r in rs if not (review(r) or {}).get('cat_not_offered')] for k,rs in cities.items()}
+    original_listings(rows,alternatives)
     for r in rows:
         v=review(r)
         if not v:continue
@@ -98,19 +102,25 @@ def make_listing_pages(rows,cities):
         if v.get('sms'):
             s=re.sub(r'<a class="button" href="tel:[^"]+">Call</a>','',s,count=1)
             s=s.replace('<strong>Phone:</strong> <a href="tel:'+b.esc(r['phone'])+'">','<strong>Text:</strong> <a href="sms:'+v['sms']+'">',1)
-            s=s.replace('<div class="action-row">','<div class="action-row"><a class="button" href="sms:'+v['sms']+'">Text to arrange a visit</a>',1)
+            s=s.replace('<div class="action-row">','<div class="action-row"><a class="button" href="sms:'+v['sms']+'">'+b.esc(v.get('sms_label','Text to arrange a visit'))+'</a>',1)
+        if v.get('waitlist_url'):
+            s=s.replace('<div class="action-row">','<div class="action-row"><a class="button" href="'+b.esc(v['waitlist_url'])+'" rel="nofollow noopener">Join the new-client waitlist</a>',1)
         if v.get('location_note'):
             s=re.sub(r'<div><dt>Location</dt><dd>.*?</dd></div>','<div><dt>Service area</dt><dd>'+b.esc(v['location_note'])+'</dd></div>',s,count=1)
             s=re.sub(r'<a class="button ghost" href="[^"]+" rel="nofollow noopener">Map</a>','',s,count=1)
         if v.get('accepting_new') is False:
-            s=s.replace('<div class="action-row">','<p class="review-notice"><strong>New cat-client intake is closed.</strong> The provider currently reserves its capacity for existing clients.</p><div class="action-row">',1)
+            s=s.replace('<div class="action-row">','<p class="review-notice"><strong>New cat-client intake is closed.</strong> New clients may join the waitlist; this does not reserve an appointment.</p><div class="action-row">',1)
+        if v.get('cat_not_offered'):
+            s=re.sub(r'<h1>.*?</h1>','<h1>'+b.esc(r['name'])+': cat grooming not offered</h1>',s,count=1)
+            s=re.sub(r'<div class="action-row">.*?</div>','<div class="action-row"><a class="button" href="/cities/'+r['_city_slug']+'/">Find cat grooming in '+b.esc(r['_city'])+'</a></div>',s,count=1,flags=re.S)
+            s=s.replace('<h2>Cat services need confirmation</h2>','<h2>Provider service notice</h2>').replace('<span>Call to confirm cat grooming services</span>','<span>Cat grooming is not offered</span>')
         p.write_text('\n'.join(line.rstrip() for line in s.splitlines())+'\n')
 
 GROUPS=[('mobile','Mobile & in-home visits'),('nails','Cat nail care'),('bath','Bathing options'),('coat','Coat cuts & brushing')]
 COPY={
- 'surrey-bc':('Cat Grooming in Surrey, BC | Services & Appointments','Compare Surrey cat grooming services, nail care and coat treatments. Read reviewed provider details, appointment methods and questions to ask before booking.','Surrey cat grooming: compare the service before the visit.','Woofs & Whiskers publishes a cat-specific menu in Guildford. Bork! separates cat packages from dog services, while Cedar Hills takes cat enquiries through its contact form. Check the appointment method and cat-service scope before travelling. None of the reviewed Surrey sources establishes an in-home visit.'),
+ 'surrey-bc':('Cat Grooming in Surrey, BC | Services & Appointments','Compare Surrey cat grooming services, nail care and coat treatments. Read reviewed provider details, appointment methods and questions to ask before booking.','Surrey cat grooming: compare the service before the visit.','Woofs & Whiskers publishes a cat-specific menu in Guildford. Bork Pet Spa separates cat packages from dog services, while Cedar Hills takes cat enquiries through its contact form. Check the appointment method and cat-service scope before travelling. None of the reviewed Surrey sources establishes an in-home visit.'),
  'calgary-ab':('Cat Grooming in Calgary, AB | In-Home & Salon Options','Compare Calgary cat grooming at home or in a salon. Explore nail care, baths and coat services, with reviewed booking instructions and provider restrictions.','Calgary cat grooming, at home or in a salon.','Les Is Meow visits clients at home and arranges bookings by text. Bath & Tidy, Fabulous Feline and Bath to Bow publish salon services with different coat-care options. Choose the setting first, then check whether your cat needs nails, brushing, a bath or a haircut.'),
- 'mississauga-on':('Cat Grooming in Mississauga, ON | Services & Booking','Compare Mississauga cat baths, lion cuts, nail care and mobile options. Check booking methods, service limits and new-client availability before you call.','Find the right kind of cat appointment in Mississauga.','PawBasic and Derry Village Spaw distinguish full grooms from smaller maintenance services. Cat Island lists bathing and deshedding but no full shaving. KittyCat Mobile currently says it is not accepting new cat clients; its booking portal does not override that restriction.'),
+ 'mississauga-on':('Cat Grooming in Mississauga, ON | Services & Booking','Compare Mississauga cat baths, lion cuts, nail care and mobile options. Check booking methods, service limits and new-client availability before you call.','Find the right kind of cat appointment in Mississauga.','PawBasic and Derry Village Spaw distinguish full grooms from smaller maintenance services. Cat Island lists bathing and deshedding but no full shaving. KittyCat Mobile offers a waitlist for new cat clients while its immediate intake is closed; existing clients use its booking portal.'),
  'edmonton-ab':('Cat Grooming in Edmonton, AB | Cat Salons & Services','Compare Edmonton cat salons, baths, nail care and coat cuts. Check cat-only settings, appointment policies, vaccination requirements and service inclusions.','Compare Edmonton cat salons and appointment requirements.','A cat-only salon, a separate feline bay and a mixed-pet spa offer different visit arrangements. Pretty Kitty requests vaccination records; Catty Canines requires an ongoing grooming schedule. Read those conditions alongside the service menu, especially for a first visit.'),
  'montreal-qc':('Montréal Cat Grooming | Toilettage pour chats','Compare Montréal cat groomers and booking details. Conseils en français : coupe de griffes, entretien du pelage, bains et rendez-vous adaptés aux chats.','Cat grooming in Montréal / Toilettage pour chats','Compare the appointment arrangement as well as the coat service. Felinus is cat-only; Aux Deux Griffes schedules feline lion cuts without dogs present; Le Spa Poilu reserves Monday appointments for cats. French guidance and four reviewed salon summaries are below.')}
 
@@ -120,7 +130,7 @@ def french_section(rows):
       ('249','Felinus — près du marché Atwater','Ce salon accueille uniquement les chats. Il propose la tonte, le peignage, les retouches localisées et la coupe de griffes. Le bain est offert seulement si le salon le juge nécessaire. Tous les services se font sur rendez-vous par téléphone; les prix affichés incluent les taxes.'),
       ('255','Aux Deux Griffes — Villeray','Pour une tonte de type lion, le salon prévoit deux personnes et un créneau sans chiens. Il offre aussi le bain pour chats. Un service de transport aller-retour peut être demandé : il ne s’agit pas de toilettage à domicile. Confirmez les frais et les heures de transport au moment de réserver.'),
       ('307','La Pagaille — Ahuntsic-Cartierville','Le menu félin comprend le bain, le brossage, la tonte hygiénique ou de confort et la coupe de griffes. Le formulaire de réservation en français permet de choisir un service pour chat. Décrivez les nœuds, la longueur du poil et les réactions de votre chat avant le rendez-vous.'),
-      ('312','Le Spa Poilu — rue Masson','Les plages du lundi sont réservées aux chats. Pour une première visite avec bain, le site mentionne une « Initiation pour le bain » et demande de ne pas sélectionner le bain régulier. Faites confirmer le bon choix par le salon avant de réserver.')]
+      ('312','Le Spa Poilu — rue Masson','Les plages du lundi sont réservées aux chats. Pour une première visite avec bain, choisissez « Initiation pour le bain » dans le calendrier, plutôt que le bain régulier. Si cette option ne figure pas au calendrier, contactez le salon avant de réserver.')]
     cards=''.join('<article><h3>'+b.esc(title)+'</h3><p>'+b.esc(text)+'</p><a href="/listings/'+byid[id]['_slug']+'/">Fiche et sources du salon →</a></article>' for id,title,text in entries)
     return '''<section id="francais" lang="fr-CA" class="content-panel french-guide" aria-labelledby="fr-title"><h2 id="fr-title">Choisir un toilettage pour chat à Montréal</h2><p>Commencez par le besoin réel de votre chat : une coupe de griffes, un entretien du pelage, une tonte ou un bain ne correspondent pas à la même prestation. Les résumés ci-dessous s’appuient sur les pages des salons consultées le 10 décembre 2026. Ils ne constituent pas une garantie de disponibilité.</p><div class="reviewed-grid">'''+cards+'''</div><h3>Avant de prendre rendez-vous</h3><ul><li>Précisez que le rendez-vous est pour un chat et demandez si les chiens seront présents.</li><li>Décrivez les nœuds et demandez si un démêlage, une tonte localisée ou une autre solution sera proposée après évaluation.</li><li>Demandez ce que le prix comprend : griffes, bain, séchage, taxes et suppléments éventuels.</li><li>Confirmez les exigences du salon concernant le transporteur, les vaccins, l’heure d’arrivée et la récupération du chat.</li><li>Une demande envoyée par formulaire n’est pas forcément un rendez-vous confirmé. Attendez la réponse du salon.</li></ul><p>Le transport de l’animal vers un salon et le toilettage réalisé chez vous sont deux services différents. Pour une visite à domicile, faites confirmer votre adresse et les conditions d’installation. En cas de problème médical ou de question sur un médicament, adressez-vous à votre vétérinaire.</p><a href="#english">Back to the English directory ↑</a></section>'''
 
@@ -187,6 +197,7 @@ EXTRA_CSS='''
 .service-nav a:hover,.service-nav a:focus-visible{background:#dcefe4;outline:2px solid #0b5345;outline-offset:2px}
 .service-guide,.french-guide{margin-bottom:2rem}.service-section{margin:1.75rem 0}.service-section li{margin:.7rem 0;line-height:1.65}
 .reviewed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.reviewed-grid article{padding:1.25rem;border:1px solid #d7e5df;border-radius:.8rem;background:#fff}
+.status-card .listing-body{grid-column:1 / -1}.status-card{border-left:4px solid #aa701f}
 .review-notice{padding:1rem;border-left:4px solid #aa701f;background:#fff5df}.review-date{font-size:.9rem;color:#52635b}
 [id^="service-"],[id^="listing-"],[id^="district-"],#francais,#all-listings,#english{scroll-margin-top:6rem}
 .listing-body,.content-panel,.shell{min-width:0}.listing-body a,.content-panel a{overflow-wrap:anywhere}
@@ -204,6 +215,7 @@ def make_assets(rows):
         if v and v.get('location_note'):
             item['address']=r['_city']+' service area — confirm coverage';item['latitude']=None;item['longitude']=None
             item['postalCode']=''
+    data=[item for item in data if not (review(byurl[item['url']]) or {}).get('cat_not_offered')]
     p.write_text(json.dumps(data,ensure_ascii=False))
     # Include district names in existing client-side searches without new URL routes.
     p=b.OUT/'assets/app.js';s=p.read_text();s=s.replace('${item.city} ${item.province}',"${item.city} ${item.district || ''} ${item.province}")
