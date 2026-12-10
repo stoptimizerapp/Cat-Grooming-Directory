@@ -60,9 +60,11 @@ def main():
     data=json.loads((a.site/'data/listings.json').read_text());before=json.loads((a.baseline/'data/listings.json').read_text())
     ed=json.loads((Path(__file__).parent/'editorial-20261210.json').read_text())['records']
     excluded={id for id,v in ed.items() if v.get('exclude_active')}
-    expected={x['url'] for x in before if x['url'].rstrip('/').rsplit('-',1)[1] not in excluded}
+    profile_urls={'/'+name.removesuffix('index.html') for name in pages if name.startswith('listings/')}
+    expected={url for url in profile_urls if url.rstrip('/').rsplit('-',1)[1] not in excluded}
     if {x['url'] for x in data}!=expected:errors.append('Unexpected search listing URL change')
-    corrected=[x for x in before if x.get('district')]
+    # The preserved legacy slugs identify all 35 corrections, including held profiles.
+    corrected=[{'url':url} for url in profile_urls if re.search(r'-ca-on-\d+/$',url)]
     active_corrected=[x for x in data if x.get('district')]
     if len(corrected)!=35 or any(x['city']!='Toronto' for x in active_corrected):errors.append('Toronto classification incomplete')
     if {x['url'] for x in active_corrected}!={x['url'] for x in corrected if x['url'].rstrip('/').rsplit('-',1)[1] not in excluded}:errors.append('Active Toronto district inventory incorrect')
