@@ -24,8 +24,16 @@ original_cities=b.make_city_pages
 original_schema=b.listing_schema
 original_assets=b.make_assets
 original_sitemaps=b.make_sitemap_pages
+original_sort=b.sort_best
+original_title=b.listing_page_title
 
 def review(r): return REV.get(r.get('ccg_original_index',''))
+def active(r): return not (review(r) or {}).get('exclude_active',False)
+def sort_best(rows):
+    return sorted(original_sort(rows),key=lambda r:(not active(r),not (review(r) or {}).get('cat_confirmed',False)))
+def listing_page_title(r):
+    if not active(r):return b.title_trim(r['name'],50)+' | Service Status | Cat Groomers Canada'
+    return original_title(r)
 def display_city(r):
     return (r['_district']+', Toronto') if r.get('_district') else ('Montréal' if r['_city']=='Montreal' else r['_city'])
 
@@ -48,12 +56,15 @@ def read_rows():
         r['ccg_customer_signals']='See the reviewed appointment notes below'
         r['ccg_appointment_signal']=v['booking']
         r['booking_appointment_link']=v.get('booking_url','')
-        r['ccg_online_booking_available']='Yes' if v.get('booking_url') else 'No'
+        # A service-information link is not a verified online booking flow.
+        r['ccg_online_booking_available']='Yes' if v.get('booking_url') and v.get('booking_label') not in ['Read provider service information','Check branch service information'] else 'No'
         r['ccg_mobile_or_not']='Mobile' if v.get('mobile') else 'Not indicated as mobile'
-        r['ccg_mobile_evidence']='In-home/mobile service stated by the provider.' if v.get('mobile') else 'Reviewed sources describe a fixed facility; off-site service has not been verified.'
+        r['ccg_mobile_evidence']=v.get('mobile_note') or ('In-home/mobile service stated by the provider; check the service-specific limits in the description.' if v.get('mobile') else 'A mobile cat service has not been verified.')
         r['ccg_cat_grooming_evidence']='Cat services described in the linked provider pages; reviewed December 10, 2026.' if v.get('cat_confirmed',True) else 'Current cat acceptance not established in the reviewed provider pages. Confirm before booking.'
-        r['ccg_source_urls']='; '.join(v['sources']);r['ccg_crawl_status']='Manually reviewed December 10, 2026'
-        if v.get('cat_not_offered'):r['ccg_cat_grooming_evidence']='The operator explicitly states that cat grooming is not provided.'
+        r['ccg_cat_grooming_evidence']=v.get('evidence_label',r['ccg_cat_grooming_evidence'])
+        r['ccg_source_urls']='; '.join(v['sources']);r['ccg_crawl_status']='Manually reviewed December 10, 2026 — public-source assessment; see evidence status.'
+        if v.get('cat_not_offered'):r['ccg_cat_grooming_evidence']=v.get('availability_label','The operator explicitly states that cat grooming is not provided.')
+        r['ccg_open_weekends']='Unknown';r['ccg_confidence']='Assessed; see evidence status'
         for field in ['name','website','address','street','phone']:
             if field in v:r[field]=v[field]
         if 'hours' in v:r['ccg_hours_summary']=v['hours']
@@ -67,26 +78,34 @@ def booking_text(r): return review(r)['booking'] if review(r) else original_book
 def listing_card(r,compact=False):
     s=original_card(r,compact)
     v=review(r)
-    if v and v.get('cat_not_offered'):
-        return '<article class="listing-card status-card"><div class="listing-body"><h3><a href="/listings/'+r['_slug']+'/">'+b.esc(r['name'])+'</a></h3><p><strong>Cat grooming not offered.</strong> The operator’s published notices exclude cat appointments.</p><a href="'+b.esc(v['sources'][0])+'">Read the provider’s notice</a></div></article>'
+    if v and not active(r):
+        return '<article id="listing-'+r['ccg_original_index']+'" class="listing-card status-card"><div class="listing-body"><p class="meta-line">'+b.esc(display_city(r))+', '+r['_province']+'</p><h3><a href="/listings/'+r['_slug']+'/">'+b.esc(r['name'])+'</a></h3><p><strong>'+b.esc(v.get('availability_label',v.get('evidence_label','Cat services need confirmation')))+'.</strong></p><p>'+b.esc(v['summary'])+'</p><a href="/listings/'+r['_slug']+'/">Read the record and review notes</a></div></article>'
     if v:
         old=b.esc(b.truncate(b.site_copy(r.get('ccg_directory_description')),210 if compact else 280))
         s=s.replace('<p>'+old+'</p>','<p>'+b.esc(v['summary'])+'</p>')
+        s=s.replace('<dt>Rating</dt>','<dt>Imported rating</dt>')
+        s=s.replace('<p class="service-line">','<p class="evidence-label">'+b.esc(v.get('evidence_label','Provider service information reviewed'))+'</p><p class="service-line">')
     if r.get('_district'):
         s=s.replace('Toronto, ON ·',b.esc(display_city(r))+', ON ·')
     return s
 
 def listing_schema(r):
     s=original_schema(r)
+    # Historical imported ratings are not freshly verified aggregate ratings.
+    if review(r):s.pop('aggregateRating',None)
     if review(r) and review(r).get('location_note'):
         # Mobile businesses have service areas, not a verified public salon pin.
         s.pop('geo',None);s['address'].pop('streetAddress',None)
         s['address'].pop('postalCode',None)
         s['areaServed']=r['_city']+' and surrounding areas; confirm coverage with provider'
+        s.pop('areaServed',None)
+        if review(r).get('schema_locality'):s['address']['addressLocality']=review(r)['schema_locality']
+        if review(r).get('review_status')=='identity_review':
+            s.pop('sameAs',None);s.pop('address',None);s.pop('telephone',None)
     return s
 
 def make_listing_pages(rows,cities):
-    alternatives={k:[r for r in rs if not (review(r) or {}).get('cat_not_offered')] for k,rs in cities.items()}
+    alternatives={k:[r for r in rs if active(r) and (review(r) or {}).get('cat_confirmed')] for k,rs in cities.items()}
     original_listings(rows,alternatives)
     for r in rows:
         v=review(r)
@@ -96,9 +115,11 @@ def make_listing_pages(rows,cities):
         s=s.replace('>Book online</a>','>'+b.esc(label)+'</a>').replace('>Open booking link</a>','>'+b.esc(label)+'</a>')
         s=s.replace('rel="nofollow sponsored noopener"','rel="nofollow noopener"')
         s=s.replace('<dt>Rating</dt>','<dt>Imported rating</dt>')
+        if not active(r):
+            s=re.sub(r'<h1>.*?</h1>','<h1>'+b.esc(r['name'])+': provider record in '+b.esc(display_city(r))+'</h1>',s,count=1)
         s=s.replace('<h2>Cat grooming signals</h2>','<h2>Published cat services</h2>' if v.get('cat_confirmed',True) else '<h2>Cat services need confirmation</h2>')
         s=re.sub(r'      <h2>Helpful customer signals</h2>.*?(?=    </article>)',
-                 '<h2>Planning your visit</h2><p>'+b.esc(v['planning_note'])+'</p><p class="review-date">Provider information reviewed December 10, 2026. Service availability and prices can change; confirm your appointment directly.</p>\n',s,flags=re.S)
+                 '<h2>Planning your visit</h2><p>'+b.esc(v['planning_note'])+'</p><p class="review-date">Public-source assessment: December 10, 2026. This does not verify every imported contact detail, rating or opening hour. Confirm current services and your appointment directly.</p>\n',s,flags=re.S)
         if v.get('sms'):
             s=re.sub(r'<a class="button" href="tel:[^"]+">Call</a>','',s,count=1)
             s=s.replace('<strong>Phone:</strong> <a href="tel:'+b.esc(r['phone'])+'">','<strong>Text:</strong> <a href="sms:'+v['sms']+'">',1)
@@ -109,11 +130,18 @@ def make_listing_pages(rows,cities):
             s=re.sub(r'<div><dt>Location</dt><dd>.*?</dd></div>','<div><dt>Service area</dt><dd>'+b.esc(v['location_note'])+'</dd></div>',s,count=1)
             s=re.sub(r'<a class="button ghost" href="[^"]+" rel="nofollow noopener">Map</a>','',s,count=1)
         if v.get('accepting_new') is False:
-            s=s.replace('<div class="action-row">','<p class="review-notice"><strong>New cat-client intake is closed.</strong> New clients may join the waitlist; this does not reserve an appointment.</p><div class="action-row">',1)
+            notice=v.get('intake_notice') or ('New cat-client intake is closed. The provider offers a waitlist; joining does not reserve an appointment.' if v.get('waitlist_url') else 'New cat-client intake is closed. Confirm eligibility directly with the provider.')
+            s=s.replace('<div class="action-row">','<p class="review-notice">'+b.esc(notice)+'</p><div class="action-row">',1)
         if v.get('cat_not_offered'):
-            s=re.sub(r'<h1>.*?</h1>','<h1>'+b.esc(r['name'])+': cat grooming not offered</h1>',s,count=1)
+            s=re.sub(r'<h1>.*?</h1>','<h1>'+b.esc(r['name'])+': '+b.esc(v.get('availability_label','cat grooming not offered'))+'</h1>',s,count=1)
             s=re.sub(r'<div class="action-row">.*?</div>','<div class="action-row"><a class="button" href="/cities/'+r['_city_slug']+'/">Find cat grooming in '+b.esc(r['_city'])+'</a></div>',s,count=1,flags=re.S)
-            s=s.replace('<h2>Cat services need confirmation</h2>','<h2>Provider service notice</h2>').replace('<span>Call to confirm cat grooming services</span>','<span>Cat grooming is not offered</span>')
+            s=s.replace('<h2>Cat services need confirmation</h2>','<h2>Provider service notice</h2>').replace('<span>Call to confirm cat grooming services</span>','<span>'+b.esc(v.get('availability_label','Cat grooming is not offered'))+'</span>')
+        if v.get('review_status')=='chain_confirmation':
+            s=s.replace('<h2>Cat services need confirmation</h2>','<h2>Network services: confirm this branch</h2>')
+        # French descriptions have an explicit language boundary without new URLs.
+        if r['_province']=='QC':
+            description='<p>'+b.esc(v['description'])+'</p>'
+            if re.search(r'\b(le|la|les|des|pour|toilettage|fiche)\b',v['description'],re.I):s=s.replace(description,'<p lang="fr-CA">'+b.esc(v['description'])+'</p>',1)
         p.write_text('\n'.join(line.rstrip() for line in s.splitlines())+'\n')
 
 GROUPS=[('mobile','Mobile & in-home visits'),('nails','Cat nail care'),('bath','Bathing options'),('coat','Coat cuts & brushing')]
@@ -144,7 +172,7 @@ def service_sections(rows):
         items=''
         for r in relevant:
             v=review(r)
-            terms=[s for s in v['services'] if re.search(patterns[key],s) and not (key=='coat' and 'nail' in s)]
+            terms=[s for s in v['services'] if re.search(patterns[key],s,re.I) and not (key=='coat' and 'nail' in s.lower())]
             note='; '.join(terms) or 'See provider conditions'
             if v.get('accepting_new') is False:note+=' — existing cat clients only'
             items+='<li><a href="#listing-'+r['ccg_original_index']+'">'+b.esc(r['name'])+'</a> — '+b.esc(note)+'</li>'
@@ -173,7 +201,7 @@ def custom_city(city,prov,rows,legacy=False):
         for district,rs in sorted(d.items()):groups+='<section id="district-'+b.slugify(district)+'"><h3>'+b.esc(district)+'</h3><div class="listing-stack">'+''.join(b.listing_card(r) for r in b.sort_best(rs))+'</div></section>'
         listing_html=nav+groups
     else:
-        ordered=sorted(rows,key=lambda r:(review(r) is None,-b.rating_number(r),r['name']))
+        ordered=sorted(rows,key=lambda r:(not active(r),not (review(r) or {}).get('cat_confirmed',False),-b.rating_number(r),r['name']))
         listing_html='<div class="listing-stack">'+''.join(b.listing_card(r).replace('<article class="listing-card">','<article id="listing-'+r['ccg_original_index']+'" class="listing-card">',1) for r in ordered)+'</div>'
     language='<nav class="service-nav" aria-label="Page language sections"><a href="#francais" lang="fr-CA">Conseils et salons en français</a><a href="#english" lang="en">English directory</a></nav>' if city=='Montreal' else ''
     service=service_sections(rows) if (city,prov) in PRIORITY else ''
@@ -211,11 +239,12 @@ def make_assets(rows):
     for item in data:
         r=byurl[item['url']];v=review(r)
         if r.get('_district'):item['district']=r['_district']
-        if v:item['description']=v['summary']
+        if v:
+            item['description']=v['summary'];item['evidenceStatus']=v.get('evidence_label','Provider information reviewed');item['networkOnly']=v.get('review_status')=='chain_confirmation'
         if v and v.get('location_note'):
             item['address']=r['_city']+' service area — confirm coverage';item['latitude']=None;item['longitude']=None
             item['postalCode']=''
-    data=[item for item in data if not (review(byurl[item['url']]) or {}).get('cat_not_offered')]
+    data=[item for item in data if active(byurl[item['url']])]
     p.write_text(json.dumps(data,ensure_ascii=False))
     # Include district names in existing client-side searches without new URL routes.
     p=b.OUT/'assets/app.js';s=p.read_text();s=s.replace('${item.city} ${item.province}',"${item.city} ${item.district || ''} ${item.province}")
@@ -227,15 +256,43 @@ def make_assets(rows):
 function renderResults() {''')
     s=s.replace("(search?.value || '').trim().toLowerCase()", "normalizeSearch(search?.value || '')")
     s=s.replace('const haystack = `', 'const haystack = normalizeSearch(`').replace('${item.description}`.toLowerCase();', '${item.description}`);')
+    s=s.replace("${item.rating || 'No rating'} stars", "Imported rating: ${item.rating || 'No rating'} stars")
+    s=s.replace("${item.reviews || 0} reviews</span>","${item.reviews || 0} reviews</span><span>${item.evidenceStatus || 'Confirm services directly'}</span>")
+    s=s.replace('    const aRating = Number(a.rating) || 0;', '    // Prefer the requested locality over incidental mentions in descriptions.\n    const localityMatch = item => q && [item.city, item.district].some(value => value && normalizeSearch(value) === q);\n    const localityDifference = Number(localityMatch(b)) - Number(localityMatch(a));\n    if (localityDifference) return localityDifference;\n    if (Boolean(a.networkOnly) !== Boolean(b.networkOnly)) return Number(Boolean(a.networkOnly)) - Number(Boolean(b.networkOnly));\n    const aRating = Number(a.rating) || 0;')
     p.write_text(s)
+
+def update_public_explanations():
+    counts=collections.Counter(v.get('review_status','confirmed') for v in REV.values())
+    confirmed=counts['confirmed']+counts['limited'];network=counts['chain_confirmation']
+    b.simple_page('editorial-policy','Editorial policy','How Cat Groomers Canada assesses provider sources, labels uncertain information and handles corrections.',
+        '<p>We assess public provider websites, service menus and provider-linked appointment pages. A business name, customer review, cat-food catalogue or grooming course is not enough to establish a current feline service.</p>'
+        '<h2>December 10, 2026 directory review</h2><p>All 931 imported records received a public-source assessment. '+str(confirmed)+' records have a provider statement advertising cat grooming or a limited feline service; '+str(network)+' rely on network-level service information and still need branch confirmation. The other records have unresolved service, identity or booking questions, an explicit service restriction, or a closure notice.</p>'
+        '<p>This is a review of published information, not a guarantee of operating status, professional qualifications, appointment availability or grooming outcomes. Imported addresses, telephone numbers, opening hours and ratings have not all been independently reverified. We correct those details when a matching provider source establishes the change.</p>'
+        '<h2>What the labels mean</h2><ul><li><strong>Provider advertises cat services:</strong> a provider page explicitly offers feline appointments.</li><li><strong>Limited feline service:</strong> the evidence supports a narrower service, such as nail trimming.</li><li><strong>Network service; confirm this branch:</strong> the brand advertises cat services, but local staffing or availability needs confirmation.</li><li><strong>Unverified or identity questions:</strong> the evidence does not establish a current feline appointment. These records remain accessible for reference and corrections, but are excluded from active search and nearby recommendations.</li></ul>'
+        '<h2>Descriptions and service navigation</h2><p>Our summaries explain the published service scope and practical restrictions in our own words. Shared chain policies are identified as shared information. We do not invent branch-specific experience, guarantees, reviews, prices or credentials. Service links within city pages use explicit reviewed feline treatments; a taxi or boarding service is not labelled mobile grooming.</p>'
+        '<h2>Corrections</h2><p>Use our <a href="/contact/">contact page</a> to report an error, including the listing URL and a current provider source. We assess public facts separately from a sender’s authority to act for a business.</p>')
+    for p in b.OUT.rglob('*.html'):
+        if 'listings' in p.relative_to(b.OUT).parts:continue
+        s=p.read_text()
+        s=s.replace('cat grooming listings across','directory records across').replace('cat grooming listings in','directory records in')
+        s=s.replace('cat grooming listings</span>','reviewed directory records</span>').replace('931 Canadian listings','931 reviewed directory records')
+        s=re.sub(r'(\d+) groomers ·',r'\1 records ·',s)
+        s=s.replace('listings with weekend hours indicated','records with reverified weekend schedules').replace('listings with weekend hours and','records with reverified weekend schedules and')
+        s=s.replace('with weekend hours signals','with reverified weekend schedules')
+        s=s.replace('High-signal examples from the directory. Confirm current services directly with each provider.','Providers with published feline services. Confirm current intake and appointment availability directly.')
+        s=s.replace('Listings marked “Mobile” show evidence such as mobile grooming, house-call grooming, in-home grooming, or business names that clearly indicate a mobile service.','Listings marked “Mobile” have provider information supporting an off-site feline service. Check the description: some visits cover only nails or other limited maintenance, and transport to a salon is different from grooming at home.')
+        if p==b.OUT/'index.html':
+            s=s.replace('<div id="search-results"','<p class="review-date">Search includes provider-advertised feline services and clearly labelled network options. Unverified records remain on city pages for reference. <a href="/editorial-policy/">Read the review method</a>.</p><div id="search-results"')
+        p.write_text(s)
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--csv',type=Path,required=True);parser.add_argument('--assets',type=Path,required=True);parser.add_argument('--out',type=Path,required=True);parser.add_argument('--baseline',type=Path,required=True)
     args=parser.parse_args()
     b.CSV_PATH=args.csv.resolve();b.ASSET_SOURCE=args.assets.resolve();b.OUT=args.out.resolve();baseline=args.baseline.resolve()
     if b.OUT==baseline or b.OUT==b.CSV_PATH.parent or baseline.is_relative_to(b.OUT):raise ValueError('Use a separate build output directory')
-    b.read_rows=read_rows;b.listing_card=listing_card;b.booking_text=booking_text;b.listing_schema=listing_schema;b.make_listing_pages=make_listing_pages;b.make_city_pages=make_city_pages;b.make_assets=make_assets
+    b.read_rows=read_rows;b.listing_card=listing_card;b.booking_text=booking_text;b.listing_schema=listing_schema;b.make_listing_pages=make_listing_pages;b.make_city_pages=make_city_pages;b.make_assets=make_assets;b.sort_best=sort_best;b.listing_page_title=listing_page_title
     b.main()
+    update_public_explanations()
     # Every existing URL stays in the sitemap; do not reset unchanged lastmod dates.
     old=(baseline/'sitemap.xml').read_text()
     for loc in re.findall(r'<loc>(.*?)</loc>',old):

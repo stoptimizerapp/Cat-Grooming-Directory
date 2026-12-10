@@ -86,6 +86,11 @@ function renderResults() {
       const bDistance = Number.isFinite(b.distanceKm) ? b.distanceKm : Infinity;
       if (aDistance !== bDistance) return aDistance - bDistance;
     }
+    // Prefer the requested locality over incidental mentions in descriptions.
+    const localityMatch = item => q && [item.city, item.district].some(value => value && normalizeSearch(value) === q);
+    const localityDifference = Number(localityMatch(b)) - Number(localityMatch(a));
+    if (localityDifference) return localityDifference;
+    if (Boolean(a.networkOnly) !== Boolean(b.networkOnly)) return Number(Boolean(a.networkOnly)) - Number(Boolean(b.networkOnly));
     const aRating = Number(a.rating) || 0;
     const bRating = Number(b.rating) || 0;
     const aReviews = Number(a.reviews) || 0;
@@ -101,7 +106,7 @@ function renderResults() {
     <a class="result-item" href="${item.url}">
       <strong>${item.name}</strong>
       ${Number.isFinite(item.distanceKm) ? `<span class="distance-line">${formatDistance(item.distanceKm)}</span>` : ''}
-      <span>${item.city}, ${item.province} · ${item.mobile} · ${item.rating || 'No rating'} stars · ${item.reviews || 0} reviews</span>
+      <span>${item.city}, ${item.province} · ${item.mobile} · Imported rating: ${item.rating || 'No rating'} stars · ${item.reviews || 0} reviews</span><span>${item.evidenceStatus || 'Confirm services directly'}</span>
     </a>
   `).join('');
 }
