@@ -1,0 +1,501 @@
+{
+  "review_date": "2026-12-10",
+  "scope": "20 priority listings reviewed; Tender Pawz cat acceptance remains unconfirmed. This is not a site-wide verification.",
+  "records": {
+    "47": {
+      "description": "Les Is Meow brings grooming into clients’ homes in Calgary and surrounding areas. Its feline menu includes claw clipping, nail caps, coat grooming and shaving, plus wet or dry baths. Appointments are arranged by text at 587-577-4902; the website explains that calls can be difficult to answer while grooming. Confirm your address and the services needed when requesting a visit.",
+      "summary": "In-home cat grooming around Calgary, with nail care, shaving and wet or dry baths. Book by text; there is no online appointment scheduler advertised.",
+      "booking": "Text 587-577-4902 to arrange an appointment.",
+      "sources": [
+        "https://www.lesismeow.com/"
+      ],
+      "services": [
+        "cat grooming",
+        "nail trim",
+        "nail caps",
+        "coat shaving",
+        "cat bath",
+        "in-home grooming"
+      ],
+      "groups": [
+        "mobile",
+        "nails",
+        "coat",
+        "bath"
+      ],
+      "planning_note": "Send the provider your service address and the grooming you need. An in-home visit is different from taking your cat to a salon; confirm coverage and the arrival arrangements by text.",
+      "reviewed": "2026-12-10",
+      "sms": "+15875774902",
+      "mobile": true,
+      "location_note": "In-home service in Calgary and surrounding areas; the imported street is not a public salon destination."
+    },
+    "144": {
+      "description": "Woofs & Whiskers in Surrey’s Guildford area publishes a separate cat menu: lion-style shaving, brush-outs, deshedding, mat removal and nail clipping. Cat appointments are individually quoted rather than priced using the dog-grooming menu. The salon takes appointments by phone, text or email and directs cats that require medication for grooming to a veterinary setting.",
+      "summary": "Guildford salon offering cat nail trims, brush-outs, deshedding and lion-style shaving. Call for a cat-specific quote; visits are by appointment.",
+      "booking": "Call 604-498-6006 or text 604-364-3880 for an appointment and quote.",
+      "sources": [
+        "https://www.woofsandwhiskersgroomingshop.com/"
+      ],
+      "services": [
+        "cat grooming",
+        "lion cut",
+        "deshedding / brush-out",
+        "mat removal",
+        "nail trim"
+      ],
+      "groups": [
+        "nails",
+        "coat"
+      ],
+      "planning_note": "Discuss coat condition before choosing a shave or brush-out. The published dog-package starting prices do not establish the price of a cat appointment.",
+      "reviewed": "2026-12-10",
+      "mobile": false
+    },
+    "136": {
+      "description": "Cedar Hills Grooming welcomes dogs and cats at 12859 96 Avenue in Surrey. Its pet-care page lists bathing, hair clipping, ear care and nail trimming, while its contact form lets owners specify a cat and request a preferred date. That form is an appointment enquiry, so wait for the salon to confirm the service and time before travelling.",
+      "summary": "Cedar Hills accepts cat enquiries at its 96 Avenue salon. Request a date through the contact form or call; the salon must confirm your appointment.",
+      "booking": "Request a date using the contact form, or call 604-583-9335.",
+      "sources": [
+        "https://www.cedarhillspetgrooming.com/pet-care-services",
+        "https://www.cedarhillspetgrooming.com/contact-us"
+      ],
+      "services": [
+        "cat grooming",
+        "pet bathing",
+        "nail trimming",
+        "hair clipping"
+      ],
+      "groups": [
+        "bath",
+        "nails",
+        "coat"
+      ],
+      "planning_note": "Specify that the appointment is for a cat and describe the coat work required. A preferred date submitted through the form is not a confirmed booking.",
+      "reviewed": "2026-12-10",
+      "booking_url": "https://www.cedarhillspetgrooming.com/contact-us",
+      "booking_label": "Request an appointment",
+      "mobile": false
+    },
+    "141": {
+      "description": "Bork! has a dedicated cat-services page alongside its dog menu. The cat Bath & Tidy lists washing, brushing, nail care and sanitary tidying; lion trims and a separate nails package are also advertised. The Surrey studio links to a Fresha booking page. Its Bath & Tidy text and price table show different amounts, so obtain the current cat price directly before booking.",
+      "summary": "Cat Bath & Tidy, lion trims and nail care at Bork!’s Surrey studio. Confirm the current price: the provider’s cat page contains conflicting amounts.",
+      "booking": "Use the provider-linked booking page or call 604-802-7867; confirm the cat service and price.",
+      "sources": [
+        "https://borkgrooming.com/service/cat",
+        "https://borkgrooming.com/contact-us"
+      ],
+      "services": [
+        "cat bath",
+        "lion cut",
+        "nail trim",
+        "sanitary trim",
+        "brush-out"
+      ],
+      "groups": [
+        "bath",
+        "coat",
+        "nails"
+      ],
+      "planning_note": "The cat Bath & Tidy page quotes $90 in its introduction and $105 in its price table. Neither figure is presented here as a confirmed quote; ask which applies to your appointment.",
+      "reviewed": "2026-12-10",
+      "booking_url": "https://www.fresha.com/book-now/bork-grooming-gnrl4w66/services?lid=2707204&share=true&pId=2619781",
+      "booking_label": "Check booking options",
+      "mobile": false
+    },
+    "142": {
+      "description": "Tender Pawz operates a home-based grooming facility in Surrey’s Newton area. The website gives access directions via the 72B Avenue cul-de-sac and asks visitors to secure both gates. Although this business appears in the imported cat directory, the reviewed home and grooming pages do not establish a current feline service menu. Contact the operators to confirm cat acceptance before making plans.",
+      "summary": "Newton grooming facility with access from the 72B Avenue cul-de-sac. Current cat services were not established in the reviewed pages; contact the operators first.",
+      "booking": "Contact the operators to confirm cat acceptance and appointment arrangements.",
+      "sources": [
+        "https://nazrac5.wixsite.com/tenderpawz",
+        "https://nazrac5.wixsite.com/tenderpawz/grooming"
+      ],
+      "services": [],
+      "groups": [],
+      "planning_note": "The access directions describe a fixed grooming facility, not a house-call service. Cat acceptance and specific feline treatments still need direct confirmation.",
+      "reviewed": "2026-12-10",
+      "cat_confirmed": false,
+      "mobile": false
+    },
+    "48": {
+      "description": "Bath & Tidy in Calgary distinguishes cat nail trims from cat haircuts in its service menu. It advertises walk-in cat nail care and a lion cut with nails, while cautioning that a haircut may not be completed if handling becomes unsafe. Owners are asked to disclose difficult grooming reactions before work starts. The website offers online requests and a text contact for arranging visits.",
+      "summary": "Cat nail trims and lion cuts at Bath & Tidy. Tell the groomer about previous handling difficulties before a haircut; completion depends on the cat’s response.",
+      "booking": "Use the provider website’s booking options or text 403-289-1500.",
+      "sources": [
+        "https://www.bathandtidy.ca/"
+      ],
+      "services": [
+        "cat grooming",
+        "nail trim",
+        "lion cut"
+      ],
+      "groups": [
+        "nails",
+        "coat"
+      ],
+      "planning_note": "A walk-in nail service does not mean full cat haircuts are available without an appointment. Ask about the appropriate booking and any handling limits.",
+      "reviewed": "2026-12-10",
+      "mobile": false
+    },
+    "49": {
+      "description": "Fabulous Feline Grooming is a cat-only salon on 17 Avenue SE in Calgary. Its menu covers wash-and-dry visits with deshedding, coat cuts, sanitary care, nail trimming and pelt removal. All clients are seen by appointment, and the provider explicitly asks visitors not to walk in. The contact route is the place to discuss your cat’s coat condition and arrange a suitable visit.",
+      "summary": "Cat-only salon on 17 Avenue SE, offering baths, deshedding, coat work and nail care. Appointments are required; the provider does not accept walk-ins.",
+      "booking": "Call 403-971-5790 or use the provider’s contact page; no walk-ins.",
+      "sources": [
+        "https://calgarycatgroomer.com/"
+      ],
+      "services": [
+        "cat bath",
+        "deshedding / brush-out",
+        "coat trim",
+        "sanitary trim",
+        "nail trim",
+        "pelt removal"
+      ],
+      "groups": [
+        "bath",
+        "nails",
+        "coat"
+      ],
+      "planning_note": "Describe matting before the visit so the salon can discuss the appropriate coat service. Its contact request is not an immediate confirmation of a grooming slot.",
+      "reviewed": "2026-12-10",
+      "mobile": false
+    },
+    "885": {
+      "description": "Bath to Bow publishes separate feline options for full grooming with or without a bath, brushing and tidying, nail trims, sanitary care and spot shaving of mats. The salon is at unit 3, 10015 Oakfield Drive SW in Calgary. Its published cat menu makes it possible to ask for a smaller maintenance service rather than assuming every visit requires a full haircut.",
+      "summary": "Oakfield Drive salon with a separate cat menu, including grooming with or without a bath, nail trims and spot mat shaving. Call to confirm the right service.",
+      "booking": "Call 403-226-8480 to book; the website also offers an appointment enquiry form.",
+      "sources": [
+        "https://bath2bowgrooming.com/feline-care",
+        "https://bath2bowgrooming.com/"
+      ],
+      "services": [
+        "cat grooming",
+        "cat bath",
+        "nail trim",
+        "sanitary trim",
+        "spot mat shaving",
+        "brush-out"
+      ],
+      "groups": [
+        "bath",
+        "nails",
+        "coat"
+      ],
+      "planning_note": "The reviewed source describes a salon appointment. The earlier mobile classification was not supported; ask the business directly if you need an off-site visit.",
+      "reviewed": "2026-12-10",
+      "mobile": false,
+      "website": "https://bath2bowgrooming.com/",
+      "address": "3 - 10015 Oakfield Drive SW, Calgary, AB T2V 1S9",
+      "street": "3 - 10015 Oakfield Drive SW",
+      "phone": "+14032268480"
+    },
+    "104": {
+      "description": "KittyCat Mobile Pet Grooming currently states that its cat-client capacity is full and that it is not accepting new clients. Its mobile menu includes baths, deshedding, coat trims, lion cuts, nail care and sanitary tidying. Returning clients have a routine-groom option linked to their previous visit. The provider’s booking portal should not be interpreted as open intake for a new cat.",
+      "summary": "Not accepting new cat clients, according to the provider. Existing clients can review mobile grooming packages and the provider-linked booking portal.",
+      "booking": "Existing clients: use the provider’s portal. New cat-client intake is currently closed.",
+      "sources": [
+        "https://kittycatgrooming.ca/"
+      ],
+      "services": [
+        "mobile grooming",
+        "cat bath",
+        "lion cut",
+        "deshedding / brush-out",
+        "nail trim",
+        "sanitary trim"
+      ],
+      "groups": [
+        "mobile",
+        "bath",
+        "nails",
+        "coat"
+      ],
+      "planning_note": "The routine package is for cats groomed by KittyCat within the previous 12 weeks. Confirm eligibility and service-area coverage directly before selecting a package.",
+      "reviewed": "2026-12-10",
+      "mobile": true,
+      "accepting_new": false,
+      "booking_url": "https://kittycatgrooming.groomore.com?direct=1",
+      "booking_label": "Existing-client booking",
+      "location_note": "Mobile service; confirm coverage with the provider. The imported address is not presented as a drop-in salon."
+    },
+    "113": {
+      "description": "PawBasic’s Cooksville cat menu separates lion cuts from bath-and-groom appointments and offers a standalone nail-trim and ear-cleaning service. This is useful when a cat needs routine claw care rather than a full coat treatment. The provider links directly to its MoeGo booking portal; owners can also call to discuss which option fits their cat’s coat and handling needs.",
+      "summary": "Cooksville cat appointments for lion cuts, baths or standalone nail and ear care. PawBasic links to a MoeGo booking portal for service selection.",
+      "booking": "Use PawBasic’s linked MoeGo portal or call 647-646-4729.",
+      "sources": [
+        "https://pawbasic.com/pet-grooming-mississauga/cat-grooming-mississauga/"
+      ],
+      "services": [
+        "lion cut",
+        "cat bath",
+        "nail trim",
+        "ear cleaning",
+        "mat removal"
+      ],
+      "groups": [
+        "bath",
+        "nails",
+        "coat"
+      ],
+      "planning_note": "Select a cat service in the booking portal. Describe matting or handling concerns before the appointment rather than assuming a dog-package price or timing applies.",
+      "reviewed": "2026-12-10",
+      "mobile": false,
+      "booking_url": "https://booking.moego.pet/ol/landing?name=PawBasic",
+      "booking_label": "View cat booking options"
+    },
+    "507": {
+      "description": "Derry Village Spaw’s cat menu includes baths, bath-and-tidy visits and lion cuts, with nail trimming and ear cleaning included in cat grooms. Mat removal is priced separately. The salon on Saint Barbara Boulevard takes grooming requests through its booking form and asks customers to phone for other services. Its published cancellation and lateness conditions are worth checking before choosing a slot.",
+      "summary": "Cat baths, tidy-ups and lion cuts at Derry Village Spaw. Cat grooms include nails and ear cleaning; mat removal can add to the price.",
+      "booking": "Use the grooming booking form; call 905-216-1055 for other services.",
+      "sources": [
+        "https://derryvillagespaw.com/cat-grooming/",
+        "https://derryvillagespaw.com/book-appointment/"
+      ],
+      "services": [
+        "cat bath",
+        "lion cut",
+        "nail trim",
+        "ear cleaning",
+        "mat removal"
+      ],
+      "groups": [
+        "bath",
+        "nails",
+        "coat"
+      ],
+      "planning_note": "The provider asks for 24 hours’ cancellation or rescheduling notice and publishes late/no-show fees. Confirm the final coat-work charge and appointment time with the salon.",
+      "reviewed": "2026-12-10",
+      "mobile": false,
+      "booking_url": "https://derryvillagespaw.com/book-appointment/",
+      "booking_label": "Request a grooming appointment"
+    },
+    "716": {
+      "description": "Cat Island offers appointment-only grooming in a cat-only setting in Mississauga. Its package includes nail trimming, bathing, brushing and deshedding, with an enclosed automated drying system described on the service page. The provider explicitly does not offer full shaving; it instead lists partial mat removal and deshedding. Call for a quote if you need to establish whether those options suit your cat.",
+      "summary": "Cat-only grooming with bathing, nail care and deshedding. Cat Island does not offer full shaving; partial mat removal is listed. Call for a quote.",
+      "booking": "Call 437-696-8887 for a quote and appointment.",
+      "sources": [
+        "https://www.catisland.ca/cat-grooming"
+      ],
+      "services": [
+        "cat bath",
+        "nail trim",
+        "deshedding / brush-out",
+        "partial mat removal"
+      ],
+      "groups": [
+        "bath",
+        "nails",
+        "coat"
+      ],
+      "planning_note": "Ask about the drying enclosure and the limits of partial mat removal before booking. A full-body shave is not one of this provider’s published services.",
+      "reviewed": "2026-12-10",
+      "mobile": false
+    },
+    "1": {
+      "description": "Pretty Kitty is a cat-only Edmonton salon offering one-to-one grooming. Its base package combines a bath, drying, brushing, nail care and ear and eye cleaning; lion and longer comb cuts are separate choices. A comb cut requires a mostly mat-free coat. Booking is by enquiry form, email or text, and the salon asks owners to send current vaccination records before the visit.",
+      "summary": "One-to-one appointments in a cat-only Edmonton salon. Compare bath packages, lion cuts and comb cuts; send vaccination records when arranging the visit.",
+      "booking": "Use the enquiry form, email or text 780-983-0186; the groomer generally does not answer calls.",
+      "sources": [
+        "https://www.prettykittycatgrooming.com/",
+        "https://www.prettykittycatgrooming.com/services-and-pricing",
+        "https://www.prettykittycatgrooming.com/contact-us"
+      ],
+      "services": [
+        "cat bath",
+        "nail trim",
+        "lion cut",
+        "comb cut",
+        "brush-out",
+        "sanitary trim"
+      ],
+      "groups": [
+        "bath",
+        "nails",
+        "coat"
+      ],
+      "planning_note": "The salon requires current regular and rabies vaccinations and asks for a copy of the record. Discuss matting before requesting a longer comb cut.",
+      "reviewed": "2026-12-10",
+      "mobile": false,
+      "booking_url": "https://www.prettykittycatgrooming.com/contact-us",
+      "booking_label": "Send a booking enquiry",
+      "sms": "+17809830186",
+      "hours": "Monday–Friday, 10am–6pm; Saturday and Sunday closed.",
+      "weekends": false
+    },
+    "2": {
+      "description": "Catty Canines uses 7336 82 Avenue as its cat-exclusive grooming bay, beside its dog operation. Its feline menu includes bath-and-deshed visits, lion cuts, longer comb cuts and kitten introductions. The business requires clients to keep appointments no more than 16 weeks apart. Nail trims also require an appointment, and the groomer assesses whether the requested coat work is suitable on arrival.",
+      "summary": "Use the cat-exclusive bay at 7336 82 Avenue. Catty Canines offers baths and coat cuts and requires a continuing schedule of 16 weeks or less.",
+      "booking": "Call 780-468-3949; nail trims also require an appointment.",
+      "sources": [
+        "https://www.cattycaninesinc.com/",
+        "https://www.cattycaninesinc.com/cat-grooming"
+      ],
+      "services": [
+        "cat bath",
+        "deshedding / brush-out",
+        "lion cut",
+        "comb cut",
+        "nail trim",
+        "kitten grooming"
+      ],
+      "groups": [
+        "bath",
+        "nails",
+        "coat"
+      ],
+      "planning_note": "This salon’s 16-week maximum interval is a client policy, not a universal grooming recommendation. Check that the ongoing schedule works for you before arranging a first visit.",
+      "reviewed": "2026-12-10",
+      "mobile": false,
+      "address": "7336 82 Avenue NW, Edmonton, AB T6B 0G2",
+      "street": "7336 82 Avenue NW"
+    },
+    "5": {
+      "description": "The Pampurred Kitty is a home-based, cat-only salon in Edmonton. Its menu spans kitten introductions, coat-length-specific bath packages, lion cuts and longer teddy-style trims. Mat removal is assessed separately, and each cat must arrive in its own secure carrier. Owners can join the initial assessment, then discuss the working arrangement and pickup timing with the groomer.",
+      "summary": "Home-based cat-only salon with kitten, bath and haircut packages. Every cat needs a separate secure carrier; mat-removal costs depend on assessment.",
+      "booking": "Use the appointment-request link on the provider’s website.",
+      "sources": [
+        "https://www.thepampurredkitty.com/"
+      ],
+      "services": [
+        "cat bath",
+        "nail trim",
+        "lion cut",
+        "teddy cut",
+        "kitten grooming",
+        "mat removal"
+      ],
+      "groups": [
+        "bath",
+        "nails",
+        "coat"
+      ],
+      "planning_note": "The salon lists a large-breed surcharge and separate mat-removal charges. Check these with your chosen package, and plan to remain reachable during the appointment.",
+      "reviewed": "2026-12-10",
+      "mobile": false,
+      "booking_url": "https://www.thepampurredkitty.com/",
+      "booking_label": "View appointment instructions"
+    },
+    "6": {
+      "description": "The Posh Paw Pet Spa lists cat bathing and full-groom packages at its south Edmonton salon. The bath includes drying, brushing, nails and ears; the full groom adds the haircut discussed at consultation. Cat services are quoted using an hourly rate, with the final cost affected by coat condition and behaviour. Appointments are required, and the salon does not groom sedated animals.",
+      "summary": "South Edmonton cat baths and haircuts with pricing based on time and assessment. Book ahead; the salon says it cannot groom sedated pets.",
+      "booking": "Call 780-469-5875 for bookings and questions.",
+      "sources": [
+        "https://poshpawpetspa.com/services/",
+        "https://poshpawpetspa.com/contact-us/",
+        "https://poshpawpetspa.com/faq/"
+      ],
+      "services": [
+        "cat bath",
+        "coat trim",
+        "nail trim",
+        "brush-out",
+        "ear cleaning"
+      ],
+      "groups": [
+        "bath",
+        "nails",
+        "coat"
+      ],
+      "planning_note": "Ask for an estimated duration and pickup time at consultation. The listed hourly figure is not a fixed total for every cat; coat work and behaviour can change the cost.",
+      "reviewed": "2026-12-10",
+      "mobile": false,
+      "website": "https://poshpawpetspa.com/"
+    },
+    "249": {
+      "description": "Felinus is a cat-only grooming salon on Notre-Dame Ouest near Atwater Market. Nail clipping is included with its other grooming services, and the menu distinguishes full clipping from combing or localised coat work. Baths are offered only when the salon considers them necessary. All grooming visits require an appointment arranged by phone; the published prices include taxes but may change.",
+      "summary": "Cat-only salon near Atwater Market. Felinus offers clipping, combing and nail care, with baths only when needed. All grooming is by appointment.",
+      "booking": "Call 514-931-3310 to arrange grooming.",
+      "sources": [
+        "https://felinus.ca/",
+        "https://felinus.ca/services-et-produits"
+      ],
+      "services": [
+        "nail trim",
+        "coat clipping",
+        "combing",
+        "localised mat work",
+        "conditional cat bath"
+      ],
+      "groups": [
+        "nails",
+        "coat",
+        "bath"
+      ],
+      "planning_note": "If you are comparing bath packages, note that Felinus treats bathing as conditional rather than automatic. Discuss whether your cat needs it and request the current total.",
+      "reviewed": "2026-12-10",
+      "mobile": false
+    },
+    "255": {
+      "description": "Aux Deux Griffes in Villeray offers cat bathing and lion-style clipping by appointment. For feline lion cuts, the salon describes two-person handling and booking times when dogs are absent. It also advertises a pickup-and-return service, with transport pricing available on request. That transport option takes pets to the salon; it is not evidence of grooming inside the owner’s home.",
+      "summary": "Villeray salon with cat baths and lion cuts scheduled without dogs present. Pickup and return can be discussed; it is salon transport, not in-home grooming.",
+      "booking": "Call 514-381-0900 to pre-book; ask separately about transport charges.",
+      "sources": [
+        "https://auxdeuxgriffes.com/"
+      ],
+      "services": [
+        "cat bath",
+        "lion cut",
+        "nail clipping"
+      ],
+      "groups": [
+        "bath",
+        "coat",
+        "nails"
+      ],
+      "planning_note": "Confirm the dog-free appointment window for a cat lion cut. If you need transport, ask about collection times and fees rather than assuming they are included in grooming.",
+      "reviewed": "2026-12-10",
+      "mobile": false
+    },
+    "307": {
+      "description": "La Pagaille’s dedicated feline page lists baths, brushing, hygiene or comfort trims and nail clipping at its salon on Fleury Ouest in Ahuntsic-Cartierville. The provider says the approach is adapted to the cat’s coat and individual needs. Its French booking flow offers cat-service selection, so owners can request the appropriate type of visit instead of choosing a dog package.",
+      "summary": "Ahuntsic-Cartierville cat baths, brushing, hygiene trims and nail care. La Pagaille provides a French booking flow with cat-service selection.",
+      "booking": "Use the French cat-booking flow or call 514-389-3930.",
+      "sources": [
+        "https://lapagailletoilettage.ca/fr/chats",
+        "https://lapagailletoilettage.ca/fr/booking?pet=cat&step=service"
+      ],
+      "services": [
+        "cat bath",
+        "brush-out",
+        "sanitary trim",
+        "nail trim"
+      ],
+      "groups": [
+        "bath",
+        "coat",
+        "nails"
+      ],
+      "planning_note": "Choose the cat option and explain the coat condition. A requested style may need adjustment after the groomer assesses your cat.",
+      "reviewed": "2026-12-10",
+      "mobile": false,
+      "website": "https://lapagailletoilettage.ca/fr/chats",
+      "booking_url": "https://lapagailletoilettage.ca/fr/booking?pet=cat&step=service",
+      "booking_label": "Choose a cat appointment"
+    },
+    "312": {
+      "description": "Le Spa Poilu on rue Masson reserves Monday appointments for cats. Its first-visit instructions distinguish an introductory bath appointment from a regular bath selection and tell new clients not to choose the standard bath. Because those instructions can be confusing, contact the salon before choosing a first-visit service. The Monday cat-only schedule does not mean the establishment excludes dogs on other days.",
+      "summary": "Monday appointments are reserved for cats at Le Spa Poilu. First-time bath bookings have special instructions; confirm the correct introductory service.",
+      "booking": "Review the provider’s cat-appointment instructions and confirm first-visit selection with the salon.",
+      "sources": [
+        "https://spapoilu.ca/"
+      ],
+      "services": [
+        "cat appointments",
+        "bath introduction"
+      ],
+      "groups": [],
+      "planning_note": "The site refers to “Initiation pour le bain” but also asks first-time clients not to select a regular bath. Ask the salon which introductory option applies before booking.",
+      "reviewed": "2026-12-10",
+      "mobile": false,
+      "booking_url": "https://spapoilu.ca/",
+      "booking_label": "Read cat-appointment instructions",
+      "weekends": null,
+      "hours": "Monday 9am–9pm; Tuesday 9am–6pm; Wednesday–Friday 9am–5pm. Only weekday hours are published."
+    }
+  },
+  "geography": {
+    "source": "https://www.toronto.ca/city-government/accountability-operations-customer-service/access-city-information-or-records/city-of-toronto-archives/whats-in-the-archives/research-by-topic/resources-on-former-municipalities/",
+    "method": "Correct the municipality from the existing street-address district; do not claim a fresh street-address or service verification. Preserve every listing URL and the legacy CA collection URL."
+  }
+}

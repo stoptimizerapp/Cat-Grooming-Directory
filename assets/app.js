@@ -57,8 +57,13 @@ async function loadListings() {
   }
 }
 
+function normalizeSearch(value) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
 function renderResults() {
-  const q = (search?.value || '').trim().toLowerCase();
+  const q = normalizeSearch(search?.value || '');
   const prov = province?.value || '';
   const wantMobile = Boolean(mobileOnly?.checked);
   const radius = radiusFilter?.value ? Number(radiusFilter.value) : null;
@@ -69,7 +74,7 @@ function renderResults() {
   const matches = listings.filter(item => {
     const distance = distanceKm(userLocation, item);
     item.distanceKm = distance;
-    const haystack = `${item.name} ${item.address || ''} ${item.city} ${item.province} ${item.postalCode || ''} ${item.services} ${item.description}`.toLowerCase();
+    const haystack = normalizeSearch(`${item.name} ${item.address || ''} ${item.city} ${item.district || ''} ${item.province} ${item.postalCode || ''} ${item.services} ${item.description}`);
     if (q && !haystack.includes(q)) return false;
     if (prov && item.province !== prov) return false;
     if (wantMobile && item.mobile !== 'Mobile') return false;
