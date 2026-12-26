@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check URL continuity and the reviewed release against an untouched baseline."""
 from html.parser import HTMLParser
+from verify_planner import audit
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
 import argparse,collections,json,re,xml.etree.ElementTree as ET
@@ -53,6 +54,15 @@ def main():
             if not file.is_file():errors.append([name,'missing target',href]);continue
             if u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:errors.append([name,'missing fragment',href])
     def urls(root):return [e.text for e in ET.parse(root/'sitemap.xml').getroot().iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+    def stamps(root):
+        return {el.findtext('{*}loc'):el.findtext('{*}lastmod') for el in
+                ET.parse(root/'sitemap.xml').getroot().findall('{*}url')}
+    previous=stamps(a.baseline)
+    for loc,stamp in stamps(a.site).items():
+        rel=urlsplit(loc).path.lstrip('/')
+        if not rel or rel.endswith('/'):rel+='index.html'
+        if rel not in changes and previous.get(loc)!=stamp:
+            errors.append('Unchanged page timestamp modified '+loc)
     oldurls=urls(a.baseline);newurls=urls(a.site)
     if set(oldurls)!=set(newurls) or len(newurls)!=len(set(newurls)):errors.append('Sitemap URL inventory changed or duplicated')
     for name in ['robots.txt','CNAME','ads.txt','.nojekyll','BingSiteAuth.xml','google05251ff21e56c321.html']:
@@ -92,7 +102,8 @@ def main():
     for slug in ['surrey-bc','calgary-ab','mississauga-on','edmonton-ab','montreal-qc']:
         s=(a.site/'cities'/slug/'index.html').read_text()
         if 'Browse reviewed services' not in s:errors.append('Service navigation absent '+slug)
-    report={'html_files':len(new),'listing_urls':sum(name.startswith('listings/') for name in new),'search_records':len(data),'excluded_active_ids':sorted(excluded),'sitemap_urls':len(newurls),'changed_html':len(changes),'canonical_changes':canonical_changes,'robots_meta_changes':indexing_changes,'removed_or_added_html_routes':sorted(set(old)^set(new)),'reviewed_descriptions':len(ed),'geographic_corrections':len(corrected),'errors':errors,'changed_pages':changes}
+    coverage=audit(a.site,data,ed,errors)
+    report={'finder':coverage,'html_files':len(new),'listing_urls':sum(name.startswith('listings/') for name in new),'search_records':len(data),'excluded_active_ids':sorted(excluded),'sitemap_urls':len(newurls),'changed_html':len(changes),'canonical_changes':canonical_changes,'robots_meta_changes':indexing_changes,'removed_or_added_html_routes':sorted(set(old)^set(new)),'reviewed_descriptions':len(ed),'geographic_corrections':len(corrected),'errors':errors,'changed_pages':changes}
     a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='changed_pages'},indent=2))
     raise SystemExit(bool(errors))

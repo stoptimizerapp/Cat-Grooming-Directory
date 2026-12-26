@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cat Groomers Near Me in Canada | Cat Groomers Canada</title>
-  <meta name="description" content="Find cat groomers near me across Canada. Compare cat grooming services, mobile availability, ratings, weekend hours, booking options and local provider.">
+  <meta name="description" content="Find Canadian cat groomers by city, postal area or service. Compare published prices, care settings and appointment options, then save a shortlist.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://catgroomerscanada.ca/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css">
   <meta property="og:site_name" content="Cat Groomers Canada">
   <meta property="og:title" content="Cat Groomers Near Me in Canada | Cat Groomers Canada">
-  <meta property="og:description" content="Find cat groomers near me across Canada. Compare cat grooming services, mobile availability, ratings, weekend hours, booking options and local provider details.">
+  <meta property="og:description" content="Find Canadian cat groomers by city, postal area or service. Compare published prices, care settings and appointment options, then save a shortlist.">
   <meta property="og:url" content="https://catgroomerscanada.ca/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://catgroomerscanada.ca/assets/hero-social.jpg">
@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://catgroomerscanada.ca/assets/hero-social.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Cat Groomers Canada","url":"https://catgroomerscanada.ca","logo":"https://catgroomerscanada.ca/assets/logo.svg","sameAs":[]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Cat Groomers Canada","url":"https://catgroomerscanada.ca","potentialAction":{"@type":"SearchAction","target":"https://catgroomerscanada.ca/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find cat groomers near me?","acceptedAnswer":{"@type":"Answer","text":"Search by city, province or postal-code area, then compare cat-specific service signals, mobile availability, booking links, ratings, weekend hours and contact details."}},{"@type":"Question","name":"Does every pet groomer groom cats?","acceptedAnswer":{"@type":"Answer","text":"No. Cats need different handling, coat knowledge and stress management. Always confirm that the business currently accepts cats before booking."}},{"@type":"Question","name":"What makes this directory useful?","acceptedAnswer":{"@type":"Answer","text":"Each listing includes a professional summary, local signals, mobile indicators, source links, booking details and practical questions to ask before an appointment."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find cat groomers near me?","acceptedAnswer":{"@type":"Answer","text":"Search by city, province or postal-code area, then compare cat-specific service signals, mobile availability, booking methods, published prices and care settings."}},{"@type":"Question","name":"Does every pet groomer groom cats?","acceptedAnswer":{"@type":"Answer","text":"No. Cats need different handling, coat knowledge and stress management. Always confirm that the business currently accepts cats before booking."}},{"@type":"Question","name":"What makes this directory useful?","acceptedAnswer":{"@type":"Answer","text":"Each record explains what we could confirm. Where providers publish a service menu, you may also find prices, booking links or appointment restrictions."}}]}</script>
   <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
   import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js";
@@ -62,11 +62,11 @@
   <div class="shell hero-grid">
     <div class="hero-copy-wrap">
       <h1>Find cat groomers near you in Canada</h1>
-      <p class="hero-copy">Cat Groomers Canada helps Canadian pet parents compare cat grooming providers by city, province, mobile availability, ratings, weekend hours, booking links and service signals.</p>
-      <form class="search-panel" role="search" aria-label="Directory search">
+      <p class="hero-copy">Choose the care your cat needs. Compare local menus, save three groomers and prepare a quote request.</p>
+      <div class="search-panel" role="search" aria-label="Directory search">
         <label class="search-label" for="site-search">Search by city, groomer name or postal-code area</label>
         <div class="search-row">
-          <input id="site-search" type="search" placeholder="City, postal code, service or groomer" autocomplete="off">
+          <input id="site-search" type="search" placeholder="e.g. Winnipeg, M6R or Juju Grooms" autocomplete="off">
           <select id="province-filter" aria-label="Filter by province">
             <option value="">All provinces</option>
             <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option>
@@ -88,28 +88,55 @@
         </div>
         <p class="location-status" id="location-status" aria-live="polite">Location sorting off.</p>
         <label class="check-line"><input id="mobile-only" type="checkbox"> Mobile or in-home groomers only</label>
-        <div class="search-actions">
+        <div class="pl-controls">
+    <label>Service<select id="pl-service"><option value="">Any service</option><option value="nails">Nail trim only</option><option value="bath">Bath &amp; brush</option><option value="full">Full groom / styled cut</option><option value="lion">Lion cut</option><option value="brush">Brush-out / deshedding</option><option value="wash">Bath / dry, brushing unconfirmed</option><option value="tidy">Sanitary or tidy trim</option><option value="shave">Shave, style unspecified</option></select></label>
+    <label>Care setting<select id="pl-setting"><option value="">Any setting</option><option value="salon">Salon</option><option value="home">In your home</option><option value="van">Mobile van</option></select></label>
+    <label>Budget in CAD<input type="number" id="pl-budget" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="No limit"></label></div>
+    <div class="pl-checks"><label><input type="checkbox" id="pl-cats"> Cat-only salon</label>
+    <label><input type="checkbox" id="pl-calm"> Low-stress handling described</label></div>
+    <p class="pl-hint">Prices are per listed service. A starting price or estimate can rise. Unknown and hourly prices stay separate from budget matches.</p>
+    <div class="pl-actions"><button type="button" class="button" id="pl-show">Show results</button>
+    <a href="#shortlist" class="pl-count">Shortlist (0)</a><a href="#checklist">Quote checklist</a><button type="button" id="pl-reset" class="pl-link">Reset filters</button></div><p class="pl-hint" id="pl-preview" aria-hidden="true"></p><div class="search-actions">
           <a class="button secondary" href="/provinces/">Browse provinces</a>
-          <a class="quiet-link" href="/guides/cat-groomers-near-me/">Read the grooming guide</a>
+          <a class="quiet-link" href="/guides/cat-groomers-near-me/">Read the grooming guide</a><a class="quiet-link" href="/guides/cat-grooming-prices/">Compare prices</a>
         </div>
-      </form>
-      <p class="review-date">Search includes provider-advertised feline services and clearly labelled network options. Unverified records remain on city pages for reference. <a href="/editorial-policy/">Read the review method</a>.</p><div id="search-results" class="live-results" aria-live="polite"></div>
+      </div>
+      <p class="review-date">Search includes provider-advertised feline services and clearly labelled network options. Unverified records remain on city pages for reference. <a href="/editorial-policy/">Read the review method</a>.</p>
     </div>
     <figure class="hero-media">
       <img src="/assets/hero-cat-grooming.webp" alt="A calm long-haired cat being brushed in a bright grooming studio" width="1672" height="941" fetchpriority="high">
       <figcaption>
         <strong>931 reviewed directory records</strong>
-        <span>30 mobile or in-home options indicated</span>
+        <span>29 mobile or in-home options indicated</span>
       </figcaption>
     </figure>
   </div>
 </section>
-<section class="trust-strip" aria-label="Directory summary">
+<div class="shell"><section class="pl-workspace" id="finder" tabindex="-1" data-mode="home" data-city="" aria-label="Cat grooming finder">
+    <div class="pl-tools"><div id="pl-results" tabindex="-1"><p id="pl-state" role="status"></p><noscript><p>Filtering, saving and the checklist require JavaScript. You can still <a href="/provinces/">browse cities and provider pages</a>.</p></noscript><div id="search-results"></div></div>
+    <p class="pl-hint">Prices in Canadian dollars were checked December 26, 2026. Taxes and extras vary. Ask the groomer about suitability and appointment times. Postal matches show listed locations. Confirm travel coverage separately.</p>
+    <nav class="pl-actions" aria-label="Visit tools"><a href="#shortlist" class="pl-count">Shortlist (0)</a><a href="#checklist">Quote &amp; appointment checklist</a><a href="/guides/cat-grooming-prices/">Price guide</a></nav>
+    </div><div id="shortlist" tabindex="-1"><h2>Compare saved groomers</h2><p id="pl-storage">Save up to three profiles in this browser. Only the listing IDs are stored.</p>
+    <p class="pl-hint" id="pl-swipe" hidden>Scroll sideways to compare all saved groomers.</p><div id="pl-saved"></div><p role="status" id="pl-feedback"></p></div>
+    <details class="pl-sheet" id="checklist"><summary>Quote &amp; appointment checklist</summary>
+    <p>Make a request to copy or print. Your answers stay on this page. Nothing is sent to a groomer. Changing the provider, coat or service clears the previous quote and agreed terms.</p>
+    <div class="pl-controls"><label>Groomer<select id="pl-provider"><option value="">General request</option></select></label>
+    <label>Requested service<select id="pl-want"><option value="">Discuss options</option><option value="nails">Nail trim only</option><option value="bath">Bath &amp; brush</option><option value="full">Full groom / styled cut</option><option value="lion">Lion cut</option><option value="brush">Brush-out / deshedding</option><option value="wash">Bath / dry, brushing unconfirmed</option><option value="tidy">Sanitary or tidy trim</option><option value="shave">Shave, style unspecified</option></select></label>
+    <label>Coat<select id="pl-coat"><option value="">Choose coat</option><option value="short">Short</option><option value="medium">Medium</option><option value="long">Long</option><option value="hairless">Hairless</option><option value="unsure">Unsure</option></select></label>
+    <label>Visit<select id="pl-visit"><option>First visit</option><option>Returning client</option></select></label></div>
+    <p id="pl-advice"></p>
+    <label>Handling, coat condition or timing to discuss<textarea id="pl-notes" rows="2" maxlength="500" spellcheck="false" autocomplete="off" placeholder="For example, brushing is fine but the dryer is difficult."></textarea></label>
+    <h3>Work out the balance</h3><p>Enter amounts from your quote. Use 0 for included tax or no extras or credit. Only subtract a deposit the provider applies to this bill.</p>
+    <div class="pl-controls"><label>Quoted service (CAD)<input type="number" min="0" max="100000" step="0.01" inputmode="decimal" id="pl-base" placeholder="Unknown" autocomplete="off"></label><label>Add-ons and travel<input type="number" min="0" max="100000" step="0.01" inputmode="decimal" id="pl-extra" placeholder="Unknown" autocomplete="off"></label><label>Tax to add (CAD)<input type="number" min="0" max="100000" step="0.01" inputmode="decimal" id="pl-tax" placeholder="Unknown" autocomplete="off"></label><label>Deposit credited<input type="number" min="0" max="100000" step="0.01" inputmode="decimal" id="pl-credit" placeholder="Unknown" autocomplete="off"></label></div><p id="pl-total" role="status"></p>
+    <label>Cancellation terms or agreed time<textarea id="pl-policy" autocomplete="off" maxlength="280" spellcheck="false" rows="2"></textarea></label>
+    <div id="pl-print"><h3>My cat grooming request</h3><div id="pl-brief"></div></div>
+    <div class="pl-actions"><button type="button" id="pl-copy" class="button">Copy request</button><button type="button" id="pl-paper" class="button secondary">Print checklist</button><button type="button" id="pl-clear" class="pl-link">Clear answers</button></div>
+    <p role="status" id="pl-copied"></p></details></section></div><section class="trust-strip" aria-label="Directory summary">
   <div class="shell trust-grid">
     <div><strong>931</strong><span>reviewed directory records</span></div>
     <div><strong>343</strong><span>city pages</span></div>
-    <div><strong>30</strong><span>mobile options indicated</span></div>
-    <div><strong>1</strong><span>with reverified weekend schedules</span></div>
+    <div><strong>29</strong><span>mobile options indicated</span></div>
+    <div><strong>27</strong><span>priced provider menus</span></div>
   </div>
 </section>
 <section class="section province-band">
@@ -156,7 +183,7 @@
 </a>
 <a class="province-card" href="/provinces/sk/">
   <strong>Saskatchewan</strong>
-  <span>36 records · 10 cities · 1 mobile</span>
+  <span>36 records · 10 cities · 0 mobile</span>
 </a></div>
   </div>
 </section>
@@ -193,7 +220,7 @@
     <aside class="value-box guide-image-card">
       <img src="/assets/grooming-tools.webp" alt="Cat grooming tools arranged beside a calm cat" width="1200" height="900" loading="lazy">
       <h2>Built for useful local decisions</h2>
-      <p>Each location page includes local counts, mobile and weekend availability, practical cat-grooming questions, nearby links and listing-specific summaries rather than repeated placeholder text.</p>
+      <p>Browse local records and service notes. Check appointment times and weekend availability directly with the provider.</p>
       <a class="button secondary" href="/editorial-policy/">Read our editorial policy</a>
     </aside>
   </div>
@@ -209,12 +236,12 @@
   <div class="listing-body">
     <p class="meta-line">North York, Toronto, ON · Not indicated as mobile</p>
     <h3><a href="/listings/k9-flossboss-inc-ca-on-486/">K9 FlossBoss Inc</a></h3>
-    <p>K9 FlossBoss&#x27; feline maintenance menu includes standalone nails, a nail-and-sanitary quick trim, and a short brush-out with nails.</p>
+    <p>K9 FlossBoss handles grooming exclusively at 418 Consumers Road in North York.</p>
     <dl class="signal-list">
       <div><dt>Imported rating</dt><dd>5 stars · 305 reviews</dd></div>
-      <div><dt>Booking</dt><dd>Contact the provider to confirm the cat service and appointment.</dd></div>
+      <div><dt>Booking</dt><dd>Grooming is at the North York salon only. Call 942-881-2677 or check the booking page.</dd></div>
     </dl>
-    <p class="evidence-label">Limited feline service</p><p class="service-line">Cat nails; Cat sanitary trim; Cat brush-out</p>
+    <p class="evidence-label">Limited feline service</p><p class="service-line">Nail trim; Quick trim; Brush-out; Bath and brush; Full haircut with or without a bath</p>
   </div>
 </article><article class="listing-card">
   <a class="listing-image" href="/listings/paws-at-fort-york-toronto-on-433/"><img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEEPmCDumIDzvUagAHL_8FJiFVDWJ0lwohoMBjQYE9mZcZeMcf-tUw_qDPzXFeCwZvHqcbI1pji3NwPeHhooC3eIkj7NptPFgbrf5rgTR-zeCN8HnUnwIQYSD2wiQTwto0zGxoX=w800-h500-k-no" alt="Paws at Fort York storefront or grooming photo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"><div class="image-fallback hidden-fallback" aria-hidden="true">CGC</div></a>
@@ -296,7 +323,7 @@
 <section class="section">
   <div class="shell faq">
     <h2>Cat grooming directory FAQ</h2>
-    <details><summary>How do I find cat groomers near me?</summary><p>Search by city, province or postal-code area, then compare cat-specific service signals, mobile availability, booking links, ratings, weekend hours and contact details.</p></details><details><summary>Does every pet groomer groom cats?</summary><p>No. Cats need different handling, coat knowledge and stress management. Always confirm that the business currently accepts cats before booking.</p></details><details><summary>What makes this directory useful?</summary><p>Each listing includes a professional summary, local signals, mobile indicators, source links, booking details and practical questions to ask before an appointment.</p></details>
+    <details><summary>How do I find cat groomers near me?</summary><p>Search by city, province or postal-code area, then compare cat-specific service signals, mobile availability, booking methods, published prices and care settings.</p></details><details><summary>Does every pet groomer groom cats?</summary><p>No. Cats need different handling, coat knowledge and stress management. Always confirm that the business currently accepts cats before booking.</p></details><details><summary>What makes this directory useful?</summary><p>Each record explains what we could confirm. Where providers publish a service menu, you may also find prices, booking links or appointment restrictions.</p></details>
   </div>
 </section></main><footer class="site-footer">
   <div class="shell footer-grid">

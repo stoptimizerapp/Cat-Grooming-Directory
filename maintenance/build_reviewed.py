@@ -11,11 +11,14 @@ import re
 import shutil
 from pathlib import Path
 import legacy_builder as b
+import planner
+import menu_data
 
 HERE=Path(__file__).resolve().parent
 ED=json.loads((HERE/'editorial-20261210.json').read_text())
 REV=ED['records']
-PRIORITY={('Surrey','BC'),('Calgary','AB'),('Mississauga','ON'),('Edmonton','AB'),('Montreal','QC')}
+menu_data.apply_reviews(REV)
+PRIORITY={('Winnipeg','MB'),('Surrey','BC'),('Calgary','AB'),('Mississauga','ON'),('Edmonton','AB'),('Montreal','QC')}
 original_read=b.read_rows
 original_card=b.listing_card
 original_booking=b.booking_text
@@ -67,6 +70,9 @@ def read_rows():
         r['ccg_open_weekends']='Unknown';r['ccg_confidence']='Assessed; see evidence status'
         for field in ['name','website','address','street','phone']:
             if field in v:r[field]=v[field]
+        if v.get('postal_code'):r['postal_code']=v['postal_code']
+        if v.get('moved'):
+            r.update(postal_code=v['postal_code'],latitude='',longitude='',location_link='',ccg_service_area=r['_city'])
         if 'hours' in v:r['ccg_hours_summary']=v['hours']
         elif r.get('ccg_hours_summary'):r['ccg_hours_summary']='Imported hours, not reverified: '+r['ccg_hours_summary']+'. Confirm directly.'
         if v.get('location_note'):r['postal_code']=''
@@ -93,6 +99,8 @@ def listing_schema(r):
     s=original_schema(r)
     # Historical imported ratings are not freshly verified aggregate ratings.
     if review(r):s.pop('aggregateRating',None)
+    if (review(r) or {}).get('moved'):s.pop('geo',None)
+    if r['ccg_original_index'] in menu_data.MENUS and not r.get('phone'):s.pop('telephone',None)
     if review(r) and review(r).get('location_note'):
         # Mobile businesses have service areas, not a verified public salon pin.
         s.pop('geo',None);s['address'].pop('streetAddress',None)
@@ -173,9 +181,18 @@ def service_sections(rows):
         for r in relevant:
             v=review(r)
             terms=[s for s in v['services'] if re.search(patterns[key],s,re.I) and not (key=='coat' and 'nail' in s.lower())]
-            note='; '.join(terms) or 'See provider conditions'
+            if r['_city_slug'] in planner.CITY_COPY:
+                m=menu_data.MENUS.get(r['ccg_original_index'])
+                if m and key!='mobile':
+                    keys={'nails':['nails'],'bath':['bath','wash'],'coat':['lion','full','brush','tidy','shave']}[key]
+                    options=[menu_data.SERVICES[t] for t in keys if any(o['service']==t for o in m['offers'])]
+                    terms=options or terms
+                if not terms:terms=v['services']
+            note=' · '.join(terms) if r['_city_slug'] in planner.CITY_COPY else '; '.join(terms) or 'See provider conditions'
             if v.get('accepting_new') is False:note+=' — existing cat clients only'
-            items+='<li><a href="#listing-'+r['ccg_original_index']+'">'+b.esc(r['name'])+'</a> — '+b.esc(note)+'</li>'
+            name=r['name']
+            if r['ccg_original_index'] in ('153','372'):name+=' · '+('Dufferin' if r['ccg_original_index']=='153' else 'King West')
+            items+='<li><a href="#listing-'+r['ccg_original_index']+'">'+b.esc(name)+'</a> — '+b.esc(note)+'</li>'
         sections.append('<section id="service-'+key+'" class="service-section"><h3>'+b.esc(title)+'</h3><ul>'+items+'</ul></section>')
     return '<section class="content-panel service-guide"><h2>Browse reviewed services</h2><p>These links use the provider information reviewed for this page. They are a starting point, not a complete inventory or a promise of availability. Check the restrictions in each summary.</p><nav class="service-nav" aria-label="Cat services on this page">'+''.join(links)+'<a href="#all-listings">All local listings</a></nav>'+''.join(sections)+'</section>'
 
@@ -187,11 +204,7 @@ def custom_city(city,prov,rows,legacy=False):
         desc='Browse existing cat grooming listings in Toronto districts including Etobicoke, North York, Scarborough, York and East York.'
         heading='Cat grooming listings across Toronto districts'
         intro='These listings were previously grouped under “CA, Ontario”, an import error. Their addresses identify Toronto districts. This collection keeps its original web address; each profile now identifies Toronto and retains its district. A location correction does not verify current grooming availability.'
-    elif city=='Toronto':
-        title='Cat Grooming in Toronto, ON | Neighbourhood Listings'
-        desc='Browse Toronto cat grooming listings, including Etobicoke, North York, Scarborough, York and East York. Compare contact details and confirm services directly.'
-        heading='Cat grooming listings in Toronto and its districts'
-        intro='Toronto addresses include district names such as Etobicoke, North York, Scarborough, York and East York. Listings previously misclassified as “CA” are now included here with their district shown. Contact each business to confirm current cat services and appointment arrangements.'
+    elif slug in planner.CITY_COPY:title,desc,heading,intro=planner.CITY_COPY[slug]
     else:title,desc,heading,intro=COPY[slug]
     groups=''
     if city=='Toronto':
@@ -204,7 +217,11 @@ def custom_city(city,prov,rows,legacy=False):
         ordered=sorted(rows,key=lambda r:(not active(r),not (review(r) or {}).get('cat_confirmed',False),-b.rating_number(r),r['name']))
         listing_html='<div class="listing-stack">'+''.join(b.listing_card(r).replace('<article class="listing-card">','<article id="listing-'+r['ccg_original_index']+'" class="listing-card">',1) for r in ordered)+'</div>'
     language='<nav class="service-nav" aria-label="Page language sections"><a href="#francais" lang="fr-CA">Conseils et salons en français</a><a href="#english" lang="en">English directory</a></nav>' if city=='Montreal' else ''
-    service=service_sections(rows) if (city,prov) in PRIORITY else ''
+    service=service_sections(rows) if (city,prov) in PRIORITY or (city=='Toronto' and not legacy) else ''
+    if city=='Toronto' and not legacy:
+        for r in rows:
+            k=r['ccg_original_index']
+            listing_html=listing_html.replace('<article class="listing-card">\n  <a class="listing-image" href="/listings/'+r['_slug']+'/"','<article id="listing-'+k+'" class="listing-card">\n  <a class="listing-image" href="/listings/'+r['_slug']+'/"',1)
     french=french_section(rows) if city=='Montreal' else ''
     geographic='<p><a href="/cities/toronto-on/">Browse all Toronto listings</a> · <a href="'+ED['geography']['source']+'">City of Toronto: former municipalities</a></p>' if legacy else ''
     body='<section class="subhero" id="english"><div class="shell"><p class="crumb"><a href="/">Home</a> / <a href="/provinces/'+prov.lower()+'/">'+b.esc(b.PROVINCES[prov])+'</a> / '+b.esc(name)+'</p><h1>'+b.esc(heading)+'</h1><p>'+b.esc(intro)+'</p>'+language+geographic+'</div></section><section class="section"><div class="shell">'+service+french+'<section id="all-listings"><h2>'+b.esc(name)+' directory listings</h2><p>'+str(len(rows))+' existing directory records. Reviewed summaries appear first where available; other entries still need direct confirmation of cat services. Review counts and general listing details may be older than the reviewed service notes.</p>'+listing_html+'</section><aside class="content-panel"><h2>Plan your visit</h2><p>Confirm the service, final price, handling limits and appointment time directly. A form or booking link does not guarantee that a provider accepts new cats.</p><nav class="service-nav" aria-label="Related grooming guides"><a href="/guides/cat-groomers-near-me/">Choosing a cat groomer</a><a href="/guides/cat-grooming-prices/">Understanding grooming prices</a><a href="/guides/prepare-your-cat-for-grooming/">Preparing for a visit</a></nav></aside></div></section>'
@@ -293,6 +310,10 @@ def main():
     b.read_rows=read_rows;b.listing_card=listing_card;b.booking_text=booking_text;b.listing_schema=listing_schema;b.make_listing_pages=make_listing_pages;b.make_city_pages=make_city_pages;b.make_assets=make_assets;b.sort_best=sort_best;b.listing_page_title=listing_page_title
     b.main()
     update_public_explanations()
+    planner.enhance(b.OUT,REV)
+    sitemap=(b.OUT/'sitemap.html').read_text()
+    sitemap=sitemap.replace('</ul></div></section>','<li><a href="/cities/ca-on/">Toronto districts collection</a></li></ul></div></section>')
+    (b.OUT/'sitemap.html').write_text(sitemap)
     # Every existing URL stays in the sitemap; do not reset unchanged lastmod dates.
     old=(baseline/'sitemap.xml').read_text()
     for loc in re.findall(r'<loc>(.*?)</loc>',old):
@@ -300,11 +321,8 @@ def main():
         new=b.OUT/rel;prev=baseline/rel
         if not new.exists():raise ValueError('Missing existing URL: '+loc)
         if prev.read_bytes()!=new.read_bytes():
-            old=re.sub('(<loc>'+re.escape(loc)+r'</loc><lastmod>)[^<]+',lambda m:m[1]+ED['review_date'],old)
+            old=re.sub('(<loc>'+re.escape(loc)+r'</loc><lastmod>)[^<]+',lambda m:m[1]+menu_data.CHECKED,old)
     (b.OUT/'sitemap.xml').write_text(old)
-    sitemap=(b.OUT/'sitemap.html').read_text()
-    sitemap=sitemap.replace('</ul></div></section>','<li><a href="/cities/ca-on/">Toronto districts collection</a></li></ul></div></section>')
-    (b.OUT/'sitemap.html').write_text(sitemap)
     # Preserve account, crawler and ownership files exactly from the deployed baseline.
     for name in ['ads.txt','robots.txt','CNAME','.nojekyll','BingSiteAuth.xml','google05251ff21e56c321.html','d344a8ddf93a65d4260f8521abc2360199ef167569796d97d858ea3ad9aaecf1.txt']:
         shutil.copy2(baseline/name,b.OUT/name)

@@ -30,3 +30,21 @@ The 298 unresolved/status profiles and 182 shared-network profiles remain editor
 There is no new ad configuration or AdSense approval claim. Existing crawler, ownership, canonical and advertising files are preserved. Service sections are ordinary links within existing pages, not new service/location doorway URLs. French content uses `lang="fr-CA"` within the existing English page; no separate translated URL is represented by hreflang.
 
 Rollback: use a normal `git revert` of the release commit and push it to `main`, then verify GitHub Pages and the restored live files. Do not force-push. The private local delivery includes the pre-release Git bundle, a complete archive of the original project, metadata comparisons and source records.
+
+## December 26, 2026 finder and price guide
+
+Run the same build and release checks above. The validator now includes
+`verify_planner.py`. The original assessment stays in the editorial JSON.
+`menu_data.py` supplies dated, first-party updates by stable listing ID.
+Review the source, appointment destination, restrictions, amount type, tax,
+extras and service setting together. Missing amounts stay null. Use a separate
+offer for every distinct treatment or setting. A bundled nail trim does not
+establish a standalone nail visit. The older service selections use the
+prior source assessments, without inferred prices or branch eligibility.
+
+`planner.py` adds the tools to existing URLs and combines the scoped styles
+and JavaScript with the site's existing assets. No remote search endpoint is
+required. The three-item shortlist stores IDs under `ccg.shortlist.v1`.
+Only a selected provider ID passes between pages via session storage.
+Worksheet responses must stay in memory. Check responsive layouts, keyboard
+focus, copy fallback and print output before release.
